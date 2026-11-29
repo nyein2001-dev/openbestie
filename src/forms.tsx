@@ -394,7 +394,13 @@ export function CharacterEditor({
                         errors={errors}
                         kind={kind}
                         max={max}
-                        options={kind === "sale" ? { notify: "Notify", buy: "Buy" } : undefined}
+                        options={
+                          kind === "sale"
+                            ? { notify: "Notify", buy: "Buy" }
+                            : kind === "purchase"
+                              ? { "": "Unlock character pack (default)", adopt: "Adopt (pet or mascot)" }
+                              : undefined
+                        }
                         readOnly={name === "slug" && !!c?.first_published}
                       />
                     ),

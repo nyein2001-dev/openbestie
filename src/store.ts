@@ -27,6 +27,7 @@ export const groups = [
       ["displayOrder", "Display order", 5, "number"],
       ["price", "USD cents", 6, "number"],
       ["saleMode", "Sale mode", 6, "sale"],
+      ["purchaseWording", "Purchase wording", 5, "purchase"],
       ["productId", "Gumroad product ID", 160],
       ["checkoutUrl", "Gumroad checkout URL", 500, "url"],
       ["editUrl", "Gumroad product edit URL", 500, "url"],
@@ -318,7 +319,8 @@ export async function validateListing(env: Env, values: Values, publish: boolean
   for (const [key, label, max, kind] of fields) {
     const value = values[key] ?? "";
     const required =
-      publish && !["productId", "checkoutUrl", "editUrl", "purchaseDate", "captions"].includes(key);
+      publish &&
+      !["productId", "checkoutUrl", "editUrl", "purchaseDate", "captions", "purchaseWording"].includes(key);
     if ((required || key === "slug") && !value) errors[key] = `Enter ${label.toLowerCase()}.`;
     else if (value.length > max) errors[key] = `Use ${max} characters or fewer.`;
     else if (value && kind === "date" && !validDate(value))
@@ -335,6 +337,8 @@ export async function validateListing(env: Env, values: Values, publish: boolean
   if (displayOrder === null) errors.displayOrder = "Enter a whole number from 0 to 99999.";
   if (price === null) errors.price = "Enter a whole number from 1 to 100000 cents.";
   if (values.saleMode !== "buy" && values.saleMode !== "notify") errors.saleMode = "Choose a sale mode.";
+  if (values.purchaseWording && values.purchaseWording !== "adopt")
+    errors.purchaseWording = "Choose an available purchase wording.";
   if (productId && !/^[a-z0-9_+=-]{1,160}$/i.test(productId))
     errors.productId = "Enter the native product ID.";
   if ((publish && saleMode === "buy") || values.checkoutUrl) {

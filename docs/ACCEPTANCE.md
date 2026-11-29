@@ -2,14 +2,14 @@
 
 The browser evidence uses fictional pack assets and a **local test identity**. The normal local and preview Workers deny owner access. Provider handoffs and analytics observed in Playwright use intercepted requests. The Wrangler dry-run bundle excludes the fixture entry point and signing material, and migrations leave the catalog empty.
 
-Local verification passed 74 Worker tests, 7 Chromium scenarios, 10 smoke checks and D1 export and restore. GitHub Actions also passed on Linux. All 42 screenshot hashes are distinct. In three uncached, throttled mobile fixture loads, median LCP was 1104 ms, maximum CLS was 0.00021 and maximum transfer was 80878 bytes. The median first interaction was 72 ms, with samples from 64 to 1880 ms. Production INP needs field data.
+Local verification passed 75 Worker tests, 7 Chromium scenarios, and 10 smoke checks. The previous release verified D1 export and restore. All 42 screenshot hashes are distinct. In three uncached, throttled mobile fixture loads, median LCP was 820 ms, maximum CLS was 0.00029 and maximum transfer was 80844 bytes. The median first interaction was 64 ms, with samples from 56 to 64 ms. Production INP needs field data.
 
 ## Document 08
 
 | Criterion | Implementation | Verification | Status |
 |---|---|---|---|
-| Home 1. Wordmark, character anchor and visible purchases link at 320 px | `src/pages.tsx`, `public/site.css` | Home at all four widths, keyboard path and responsive navigation. [Header](evidence/home/header.png) | PASS |
-| Home 2. Featured proposition, native detail link, standard and conditional opening price | `src/pages.tsx`, `src/store.ts` | Offer on and off test. [Hero and stills](evidence/home/hero-and-two-shots.png) | PASS |
+| Home 1. Wordmark, Meet the Besties and My Squad visible at 320 px and 200% text size | `src/pages.tsx`, `public/site.css` | Home at all four widths, keyboard path and responsive navigation. [Header](evidence/home/header.png) | PASS |
+| Home 2. Featured proposition, Get to know the Bestie and standard and conditional opening price | `src/pages.tsx`, `src/store.ts` | Offer on and off test. [Hero and stills](evidence/home/hero-and-two-shots.png) | PASS |
 | Home 3. Two labeled settings, actual workflow fields, drift, keyboard video and fallback | `src/pages.tsx`, `src/index.tsx` | On-demand video request, playback event, failed video and JavaScript-disabled disclosure. [Playback](evidence/home/inline-playback.png) | PASS |
 | Home 4. Every published character once, sorted, descriptive card link and empty state | `src/pages.tsx`, `src/store.ts` | Draft/hidden isolation and [catalog](evidence/home/all-characters.png), [empty catalog](evidence/public/empty-catalog.png) | PASS |
 | Home 5. Reduced reference sample, download contents, workflow steps and credit requirement | `src/pages.tsx` | [Inside a pack](evidence/home/inside-a-pack.png) and browser detail link. | PASS |
@@ -18,10 +18,10 @@ Local verification passed 74 Worker tests, 7 Chromium scenarios, 10 smoke checks
 | Shared detail shows name, role, two shots, original crop, tested workflow and limits | `src/pages.tsx` | Publishing gates and [desktop proof](evidence/character/proof-summary-purchase.png) | PASS |
 | Buyer can see exact download manifest, dimensions, ZIP version and prompt purposes | `src/pages.tsx`, `src/store.ts` | Field gates and [manifest](evidence/character/pack-manifest-workflow.png) | PASS |
 | Storefront displays price, tax explanation, license summary, refund and buyer obligations | `src/pages.tsx` | Buy/Notify and offer tests. [Mobile detail](evidence/character/detail-mobile.png) | PASS |
-| Buy opens the chosen native product with wanted=true, works without JavaScript, and records no sale | `src/pages.tsx`, `src/store.ts` | Browser asserts the exact checkout URL with a local interception, plus JavaScript-disabled link. | PASS |
+| Adopt and Unlock identify the paid pack and open native checkout with wanted=true | `src/pages.tsx`, `src/forms.tsx`, `src/store.ts` | Worker checks the default on older listings and the owner-selected wording. Chromium verifies the checkout URL and JavaScript-disabled link. [Purchase block](evidence/character/proof-summary-purchase.png) | PASS |
 | Guest checkout price and tax, required Terms, optional follow-up, cancel/retry and payment declines | `docs/ops/launch-runbook.md` | Requires eligible Gumroad account, a real product and its native test facility. | NOT VERIFIED |
 | Native receipt and protected download, usable ZIP on desktop and mobile | `docs/ops/launch-runbook.md` | Requires real approved pack and Gumroad receipts. | NOT VERIFIED |
-| Returning buyer sees receipt → View content → email check → download, optional library and support | `src/pages.tsx` | Browser recovery and help flow. [Recovery](evidence/public/purchase-recovery.png) | PASS |
+| My Squad guides returning buyers to the character pack through their Gumroad receipt | `src/pages.tsx` | Browser verifies Download character pack, View content and the missing-receipt support route. [Recovery](evidence/public/purchase-recovery.png) | PASS |
 | Owner verifies the sale, resends to the original address and uses verified email corrections | `docs/ops/launch-runbook.md` | Requires native Gumroad account and receipt. | NOT VERIFIED |
 | Optional post-use path preselects the character and records shot outcome/contact permissions | `src/forms.tsx`, `src/index.tsx` | Browser form submission and inbox. [Post-use form](evidence/feedback/post-use-outcome.png) | PASS |
 | Before-purchase feedback, errors retain input, confirmation follows storage | `src/forms.tsx`, `src/index.tsx` | Validation, storage failure, keyboard and no-JS. [Validation](evidence/feedback/keyboard-validation.png), [confirmation](evidence/feedback/stored-confirmation.png) | PASS |

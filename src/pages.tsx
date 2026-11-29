@@ -93,10 +93,9 @@ export function Page({
                 </>
               ) : (
                 <>
-                  <a href="/#characters">Characters</a>
-                  <a href="/purchases" aria-label="Purchases & downloads">
-                    <span class="long-nav">Purchases &amp; downloads</span>
-                    <span class="short-nav">Downloads</span>
+                  <a href="/#characters">Meet the Besties</a>
+                  <a href="/purchases" aria-label="My Squad, purchases & downloads">
+                    My Squad
                   </a>
                 </>
               )}
@@ -113,7 +112,9 @@ export function Page({
               Open <span>Bestie</span>
             </a>
             <nav aria-label="Footer">
-              <a href="/purchases">Purchases &amp; downloads</a>
+              <a href="/purchases" aria-label="My Squad, purchases & downloads">
+                My Squad
+              </a>
               <a href="/privacy">Privacy</a>
               <a href="/license">License</a>
               <a href="/refunds">Refunds</a>
@@ -203,22 +204,26 @@ export function Home({ env, catalog, offer }: { env: Env; catalog: Character[]; 
     <>
       <section class={feature ? "hero" : "hero empty-hero"} aria-labelledby="home-title">
         <div class="hero-copy">
-          <h1 id="home-title">Cast a character for your next AI video.</h1>
+          <h1 id="home-title">Meet your next main character.</h1>
           {feature ? (
             <>
-              <p class="lede">Download the references and prompts used to make these two shots.</p>
+              <p class="lede">
+                See {feature.details.name} in two AI video shots. Get the character references and prompts
+                used to make them.
+              </p>
               <div class="actions">
                 <a class="button primary" href={characterPath(feature.slug)}>
-                  View {feature.details.name} pack
+                  Get to know {feature.details.name}
                 </a>
-                <a href="#characters">Browse all characters</a>
+                <a href="#characters">Meet the Besties</a>
               </div>
               <p class="price-line">{offerText(feature.price, offer)}</p>
             </>
           ) : (
             <>
               <p class="lede">
-                Original, nonhuman character packs for video creators. The first packs are still being tested.
+                Open Bestie makes downloadable character packs for AI video creators. The first Besties are
+                being tested.
               </p>
               <div class="actions">
                 <a class="button primary" href="/feedback">
@@ -231,7 +236,7 @@ export function Home({ env, catalog, offer }: { env: Env; catalog: Character[]; 
         {feature && <Proof character={feature} featured />}
       </section>
       <section id="characters" class="shelf section">
-        <h2>Browse characters</h2>
+        <h2>Meet the Besties</h2>
         {catalog.length ? (
           <div class="cards">
             {catalog.map((c) => (
@@ -248,13 +253,15 @@ export function Home({ env, catalog, offer }: { env: Env; catalog: Character[]; 
                   <p>{c.details.role}</p>
                   <p class="small">Tested with Kling AI</p>
                   <p>{offerText(c.price, offer)}</p>
-                  <span class="card-link">View pack →</span>
+                  <span class="card-link">
+                    Get to know {c.details.name} <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </a>
             ))}
           </div>
         ) : (
-          <p>Packs will appear here after their workflows are tested.</p>
+          <p>No Besties available yet.</p>
         )}
       </section>
       <section class="section split" aria-labelledby="inside-title">
@@ -305,7 +312,7 @@ export function Home({ env, catalog, offer }: { env: Env; catalog: Character[]; 
           <Credit env={env} />
           <div class="actions">
             <a href="/license">Read the license</a>
-            <a href="#characters">Browse characters</a>
+            <a href="#characters">Meet the Besties</a>
           </div>
         </div>
       </section>
@@ -316,13 +323,14 @@ export function Home({ env, catalog, offer }: { env: Env; catalog: Character[]; 
 export function Detail({ env, character: c, offer }: { env: Env; character: Character; offer: Offer }) {
   const d = c.details;
   const buyUrl = c.sale_mode === "buy" ? checkout(env, d.checkoutUrl) : undefined;
+  const name = d.name || "Untitled character";
   const version = d.licenseVersion || licenseVersion;
   const feedback = `/feedback?context=before&character=${c.slug}`;
   return (
     <>
       <div class="detail-intro">
-        <a href="/#characters">← Browse characters</a>
-        <h1>{d.name || "Untitled character"}</h1>
+        <a href="/#characters">Meet the Besties</a>
+        <h1>{name}</h1>
         <p class="lede">{d.role}</p>
       </div>
       <div class="detail-grid">
@@ -346,15 +354,21 @@ export function Detail({ env, character: c, offer }: { env: Env; character: Char
         <div>
           <p class="detail-summary">{d.summary}</p>
           <section class="surface purchase" aria-labelledby="purchase-title">
-            <h2 id="purchase-title">Character pack</h2>
+            <h2 id="purchase-title">{buyUrl ? `Add ${name} to your squad` : "Character pack"}</h2>
             <p class="purchase-price">{offerText(c.price, offer)}</p>
+            {buyUrl && (
+              <p>
+                <strong>Paid checkout on Gumroad.</strong> You’re buying a digital character pack with a
+                nonexclusive license.
+              </p>
+            )}
             <p>
               Gumroad shows tax and the final total at checkout. No shop account is needed. You supply an
               eligible Kling AI account and generation credits.
             </p>
             {buyUrl ? (
               <a class="button primary" data-checkout href={buyUrl} rel="noreferrer">
-                Buy character pack
+                {d.purchaseWording === "adopt" ? `Adopt ${name}` : "Unlock character pack"}
               </a>
             ) : (
               <a class="button primary" href={`/feedback?context=notify&character=${c.slug}`}>
@@ -427,8 +441,10 @@ export function TextPage({ title, children }: { title: string; children: Child }
 
 export function Purchases() {
   return (
-    <TextPage title="Purchases & downloads">
-      <p class="lede">Your Gumroad receipt is the simplest way back to your files.</p>
+    <TextPage title="My Squad">
+      <p class="lede">Purchases &amp; downloads</p>
+      <h2>Download character pack</h2>
+      <p>Use your Gumroad receipt to get your files. No Open Bestie account is needed.</p>
       <ol>
         <li>Find the Gumroad receipt in the inbox you used at checkout.</li>
         <li>
@@ -466,7 +482,7 @@ export function Help({ env }: { env: Env }) {
       )}
       <h2>Purchases and refunds</h2>
       <p>
-        Start with <a href="/purchases">purchases and downloads</a> to recover your files. For a{" "}
+        Start with <a href="/purchases">My Squad</a> to recover your files. For a{" "}
         <a href="/refunds">refund</a>, reply to your Gumroad receipt or contact support with your order email
         or receipt number.
       </p>

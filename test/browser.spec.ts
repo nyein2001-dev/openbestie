@@ -89,10 +89,16 @@ test("empty storefront, public utility pages and access denial", async ({ page, 
   await mockAnalytics(context);
   await page.setViewportSize(viewports[0]);
   await page.goto("/");
-  await expect(page.getByText("The first packs are still being tested.", { exact: false })).toBeVisible();
+  await expect(page.getByText("The first Besties are being tested.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Meet your next main character." })).toBeVisible();
   await capture(page, "public", "empty-catalog");
   await axe(page);
-  await page.getByRole("link", { name: "Purchases & downloads" }).first().click();
+  await page
+    .getByRole("navigation", { name: "Primary navigation" })
+    .getByRole("link", { name: /^My Squad/ })
+    .click();
+  await expect(page.getByRole("heading", { name: "My Squad" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Download character pack" })).toBeVisible();
   await expect(page.getByText("View content", { exact: true })).toBeVisible();
   await capture(page, "public", "purchase-recovery");
   await axe(page);
@@ -143,6 +149,7 @@ test("local test identity saves a draft, previews, validates publication and pub
   await page.getByRole("link", { name: "New character" }).click();
   await capture(page, "owner", "empty-listing-editor");
   await fillCharacter(page, fixtureValues);
+  await page.getByLabel("Purchase wording").selectOption("adopt");
   await page.locator("#captions").fill("fixture/notes.vtt");
   await page.getByRole("button", { name: "Save draft" }).click();
   await expect(page.getByRole("status")).toHaveText("Draft saved.");
@@ -153,6 +160,7 @@ test("local test identity saves a draft, previews, validates publication and pub
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
   await expect(page.locator("script[data-script]")).toHaveCount(0);
   await expect(page.getByRole("img", { name: fixtureValues.shot1Alt })).toBeVisible();
+  await expect(page.getByRole("link", { name: `Adopt ${fixtureName}`, exact: true })).toBeVisible();
   await capture(page, "owner", "draft-preview");
   await axe(page);
   await page.goto(editor);
@@ -198,7 +206,10 @@ test("published merchandising reflows, plays on demand and sends cleaned analyti
       "/?utm_source=test_channel&ref=article&source=lab&email=private%40fixture.invalid&receipt=local-secret",
     );
     await assertReflow(page);
-    await expect(page.getByRole("link", { name: `View ${fixtureName} pack` })).toBeVisible();
+    await expect(page.getByRole("link", { name: `Get to know ${fixtureName}`, exact: true })).toBeVisible();
+    const nav = page.getByRole("navigation", { name: "Primary navigation" });
+    await expect(nav.getByRole("link", { name: "Meet the Besties" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: /^My Squad/ })).toBeVisible();
     await capture(page, "home", `home-${viewport.width}`);
     await axe(page);
   }
@@ -210,6 +221,9 @@ test("published merchandising reflows, plays on demand and sends cleaned analyti
   });
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe("32px");
   await assertReflow(page);
+  await expect(
+    page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: /^My Squad/ }),
+  ).toBeVisible();
   await capture(page, "home", "text-resize-200");
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "";
@@ -242,7 +256,7 @@ test("published merchandising reflows, plays on demand and sends cleaned analyti
   const campaign = eventNames.find((value) => value.includes("test_channel"));
   expect(campaign).toContain("ref=article");
   expect(campaign).not.toMatch(/email|receipt|local-secret/);
-  await page.getByRole("link", { name: `View ${fixtureName} pack` }).click();
+  await page.getByRole("link", { name: `Get to know ${fixtureName}`, exact: true }).click();
   await expect(page).toHaveURL(detail);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", root + detail);
   await capture(page.locator(".detail-grid"), "character", "proof-summary-purchase");
@@ -257,7 +271,8 @@ test("published merchandising reflows, plays on demand and sends cleaned analyti
   await context.route("https://fixture.gumroad.com/**", (route) =>
     route.fulfill({ body: "Local checkout handoff fixture" }),
   );
-  await page.getByRole("link", { name: "Buy character pack" }).click();
+  await expect(page.getByText("Paid checkout on Gumroad.")).toBeVisible();
+  await page.getByRole("link", { name: `Adopt ${fixtureName}`, exact: true }).click();
   await expect(page).toHaveURL("https://fixture.gumroad.com/l/local-only?wanted=true");
   await expect.poll(() => eventNames.some((value) => value.includes('"checkout_click"'))).toBe(true);
   await page.goBack();
@@ -277,10 +292,13 @@ test("keyboard and JavaScript-disabled feedback, purchase link and recovery", as
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  await page.getByRole("link", { name: `View ${fixtureName} pack` }).focus();
+  await page.getByRole("link", { name: `Get to know ${fixtureName}`, exact: true }).focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(detail);
-  await expect(page.getByRole("link", { name: "Buy character pack" })).toHaveAttribute("href", /wanted=true/);
+  await expect(page.getByRole("link", { name: `Adopt ${fixtureName}`, exact: true })).toHaveAttribute(
+    "href",
+    /wanted=true/,
+  );
   await page.getByText("Play the two-shot clip").focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("video")).toBeVisible();
@@ -323,7 +341,7 @@ test("failed video and blocked analytics leave stills, terms and checkout workin
     .toBe(true);
   await expect(page.getByRole("img", { name: fixtureValues.shot1Alt })).toBeVisible();
   await expect(page.getByRole("img", { name: fixtureValues.shot2Alt })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Buy character pack" })).toBeVisible();
+  await expect(page.getByRole("link", { name: `Adopt ${fixtureName}`, exact: true })).toBeVisible();
   await capture(page.locator(".detail-proof"), "character", "failed-video-fallback");
 });
 

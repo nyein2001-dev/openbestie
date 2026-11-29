@@ -183,7 +183,7 @@ function prepare() {
 
 async function smoke(url, testStage) {
   const checks = [
-    ["/", 200, "Cast a character", true],
+    ["/", 200, "Meet your next main character", true],
     ["/healthz", 200, '"ok":true', false],
     ["/purchases", 200, "View content", false],
     ["/license/1.0", 200, "Version 1.0", false],

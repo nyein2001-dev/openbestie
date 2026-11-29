@@ -189,7 +189,9 @@ describe("Publication and merchandising", () => {
   it.each(
     fields
       .map(([key]) => key)
-      .filter((key) => !["slug", "price", "displayOrder", "saleMode", "captions"].includes(key)),
+      .filter(
+        (key) => !["slug", "price", "displayOrder", "saleMode", "captions", "purchaseWording"].includes(key),
+      ),
   )("requires publish field %s", async (key) => {
     const values = { ...fixtureValues, [key]: "" };
     const path = await draft(values);
@@ -262,9 +264,12 @@ describe("Publication and merchandising", () => {
 
   it("shows configured offer values only when enabled, and routes Buy and Notify correctly", async () => {
     await publish(await draft());
+    await db.prepare("UPDATE characters SET details = json_remove(details, '$.purchaseWording')").run();
     const detail = `/characters/${fixtureSlug}`;
     const normal = await (await get(detail)).text();
     expect(normal).toContain("wanted=true");
+    expect(normal).toContain("Unlock character pack");
+    expect(normal).toContain("Paid checkout on Gumroad.");
     expect(normal).toContain("USD 29");
     expect(normal).not.toContain("USD 19");
     expect(
@@ -286,6 +291,25 @@ describe("Publication and merchandising", () => {
     const response = await (await get("/characters/notice-only")).text();
     expect(response).toContain("Notify me when this pack is available");
     expect(response).not.toContain("data-checkout");
+    expect(response).not.toContain("Paid checkout on Gumroad.");
+  });
+
+  it("uses Adopt only for a listing with the owner's designation", async () => {
+    const bad = await owner("/admin/characters/new", {
+      ...fixtureValues,
+      purchaseWording: "free",
+      revision: "0",
+      action: "save",
+    });
+    expect(bad.status).toBe(400);
+    expect(await bad.text()).toContain('id="purchaseWording-error"');
+    const values = { ...fixtureValues, purchaseWording: "adopt" };
+    expect((await publish(await draft(values), values)).status).toBe(303);
+    const body = await (await get(`/characters/${fixtureSlug}`)).text();
+    expect(body).toContain(`Adopt ${fixtureValues.name}`);
+    expect(body).toContain(`Add ${fixtureValues.name} to your squad`);
+    expect(body).toContain("Paid checkout on Gumroad.");
+    expect(body).toContain('href="https://fixture.gumroad.com/l/local-only?wanted=true"');
   });
 
   it("serves allowlisted R2 preview media and correct byte ranges", async () => {

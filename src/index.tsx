@@ -116,7 +116,7 @@ function errorPage(c: C, status: 400 | 403 | 404 | 413 | 415 | 500) {
     <TextPage title={text[0]}>
       <p>{text[1]}</p>
       <div class="actions">
-        <a href="/">Browse characters</a>
+        <a href="/#characters">Meet the Besties</a>
         <a href="/help">Help &amp; support</a>
       </div>
     </TextPage>,
@@ -344,7 +344,7 @@ export function createApp(keys = accessKeys) {
   app.on(["GET", "HEAD"], "/media/*", (c) => media(c, keys));
 
   app.get("/purchases", (c) =>
-    render(c, { title: "Purchases & downloads", path: "/purchases" }, <Purchases />),
+    render(c, { title: "My Squad · Purchases & downloads", path: "/purchases" }, <Purchases />),
   );
   app.get("/help", (c) => render(c, { title: "Help & support", path: "/help" }, <Help env={c.env} />));
   app.get("/license", (c) =>
@@ -411,7 +411,9 @@ export function createApp(keys = accessKeys) {
             : "Use the feedback form to share what worked or what got in your way."}
         </p>
         <div class="actions">
-          <a href={confirmed ? "/" : "/feedback"}>{confirmed ? "Browse characters" : "Share feedback"}</a>
+          <a href={confirmed ? "/#characters" : "/feedback"}>
+            {confirmed ? "Meet the Besties" : "Share feedback"}
+          </a>
           <a href="/help">Help &amp; support</a>
         </div>
       </TextPage>,
