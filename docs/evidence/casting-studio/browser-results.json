@@ -1,0 +1,399 @@
+{
+  "viewports": [
+    {
+      "width": 1440,
+      "viewportHeight": 900,
+      "overflow": 0,
+      "height": 4153,
+      "hidden": [],
+      "sectionCount": 7,
+      "header": 69,
+      "nav": 4,
+      "stageTop": 125,
+      "gap": -382,
+      "ghosts": 3,
+      "ribbon": 4,
+      "tiles": 6,
+      "controls": 0,
+      "videoFlags": true,
+      "proofOverlap": false
+    },
+    {
+      "width": 1024,
+      "viewportHeight": 900,
+      "overflow": 0,
+      "height": 3800,
+      "hidden": [],
+      "sectionCount": 7,
+      "header": 69,
+      "nav": 4,
+      "stageTop": 110,
+      "gap": -324,
+      "ghosts": 3,
+      "ribbon": 4,
+      "tiles": 6,
+      "controls": 0,
+      "videoFlags": true,
+      "proofOverlap": false
+    },
+    {
+      "width": 768,
+      "viewportHeight": 900,
+      "overflow": 0,
+      "height": 4146,
+      "hidden": [],
+      "sectionCount": 7,
+      "header": 69,
+      "nav": 4,
+      "stageTop": 357,
+      "gap": 20,
+      "ghosts": 3,
+      "ribbon": 4,
+      "tiles": 6,
+      "controls": 0,
+      "videoFlags": true,
+      "proofOverlap": false
+    },
+    {
+      "width": 430,
+      "viewportHeight": 932,
+      "overflow": 0,
+      "height": 4402,
+      "hidden": [],
+      "sectionCount": 7,
+      "header": 57,
+      "nav": 3,
+      "stageTop": 364,
+      "gap": 20,
+      "ghosts": 2,
+      "ribbon": 2,
+      "tiles": 6,
+      "controls": 0,
+      "videoFlags": true,
+      "proofOverlap": false
+    },
+    {
+      "width": 390,
+      "viewportHeight": 844,
+      "overflow": 0,
+      "height": 4364,
+      "hidden": [],
+      "sectionCount": 7,
+      "header": 57,
+      "nav": 3,
+      "stageTop": 364,
+      "gap": 20,
+      "ghosts": 2,
+      "ribbon": 2,
+      "tiles": 6,
+      "controls": 0,
+      "videoFlags": true,
+      "proofOverlap": false
+    },
+    {
+      "width": 360,
+      "viewportHeight": 800,
+      "overflow": 0,
+      "height": 4367,
+      "hidden": [],
+      "sectionCount": 7,
+      "header": 57,
+      "nav": 3,
+      "stageTop": 364,
+      "gap": 20,
+      "ghosts": 2,
+      "ribbon": 2,
+      "tiles": 6,
+      "controls": 0,
+      "videoFlags": true,
+      "proofOverlap": false
+    }
+  ],
+  "modes": {
+    "no-js": true,
+    "reduced": true,
+    "keyboard": true,
+    "loops-1440": 3,
+    "loops-430": 1
+  },
+  "frames": {
+    "430": [
+      {
+        "second": 0,
+        "style": [
+          [
+            "0",
+            "matrix(1, 0, 0, 1, 0, 24)"
+          ],
+          [
+            "0",
+            "matrix(0.85, 0, 0, 0.85, -15, -42)"
+          ],
+          [
+            "1",
+            "none"
+          ],
+          [
+            "0",
+            "matrix(0.92, 0, 0, 0.92, 0, 0)"
+          ],
+          [
+            "0",
+            "matrix(0.82, 0, 0, 0.82, 0, 0)"
+          ]
+        ],
+        "sha256": "0b30d2d7292db34fe1b575d6328ad7a4a49a819a55168c5368a456aac2980b89"
+      },
+      {
+        "second": 2,
+        "style": [
+          [
+            "1",
+            "none"
+          ],
+          [
+            "0",
+            "matrix(0.85, 0, 0, 0.85, -15, -42)"
+          ],
+          [
+            "1",
+            "none"
+          ],
+          [
+            "0",
+            "matrix(0.92, 0, 0, 0.92, 0, 0)"
+          ],
+          [
+            "0",
+            "matrix(0.82, 0, 0, 0.82, 0, 0)"
+          ]
+        ],
+        "sha256": "42b49e7ffa304f624d9350f172f959b04d42278cae1e7c6b1d9dce7363d21390"
+      },
+      {
+        "second": 4,
+        "style": [
+          [
+            "0",
+            "matrix(0.16, 0, 0, 0.16, 0, 64)"
+          ],
+          [
+            "1",
+            "matrix(0.85, 0, 0, 0.85, 2.04174, -17.3842)"
+          ],
+          [
+            "1",
+            "none"
+          ],
+          [
+            "0",
+            "matrix(0.92, 0, 0, 0.92, 0, 0)"
+          ],
+          [
+            "0",
+            "matrix(0.82, 0, 0, 0.82, 0, 0)"
+          ]
+        ],
+        "sha256": "428318e62765c78cea47816ecb46a40559a8ed334cc31102dddb2b459c44c412"
+      },
+      {
+        "second": 6,
+        "style": [
+          [
+            "0",
+            "matrix(0.16, 0, 0, 0.16, 0, 64)"
+          ],
+          [
+            "0",
+            "matrix(0.85, 0, 0, 0.85, -8, 28)"
+          ],
+          [
+            "1",
+            "matrix(0.971111, 0, 0, 0.971111, 0, 0)"
+          ],
+          [
+            "0",
+            "matrix(0.92, 0, 0, 0.92, 0, 0)"
+          ],
+          [
+            "0",
+            "matrix(0.82, 0, 0, 0.82, 0, 0)"
+          ]
+        ],
+        "sha256": "461d5a5fab77044d1f8cc01e6f85038f20b9bd1d389a0cd424507a45bd7cc7bd"
+      },
+      {
+        "second": 8,
+        "style": [
+          [
+            "0",
+            "matrix(0.16, 0, 0, 0.16, 0, 64)"
+          ],
+          [
+            "0",
+            "matrix(0.85, 0, 0, 0.85, -8, 28)"
+          ],
+          [
+            "1",
+            "none"
+          ],
+          [
+            "1",
+            "none"
+          ],
+          [
+            "1",
+            "none"
+          ]
+        ],
+        "sha256": "e0a8f1d3a8c77e3144b54b14fbafaeb32328b59f9370e839d89744966656d717"
+      }
+    ],
+    "1440": [
+      {
+        "second": 0,
+        "style": [
+          [
+            "0",
+            "matrix(1, 0, 0, 1, 0, 24)"
+          ],
+          [
+            "0",
+            "matrix(1, 0, 0, 1, -64.5422, 24)"
+          ],
+          [
+            "1",
+            "none"
+          ],
+          [
+            "0",
+            "matrix(0.92, 0, 0, 0.92, 0, 0)"
+          ],
+          [
+            "0",
+            "matrix(0.82, 0, 0, 0.82, 0, 0)"
+          ]
+        ],
+        "sha256": "ca65d5a30f3cd13eac142aa237b33bc1dbec1e031161d874958509f4c099eab0"
+      },
+      {
+        "second": 2,
+        "style": [
+          [
+            "1",
+            "none"
+          ],
+          [
+            "0",
+            "matrix(1, 0, 0, 1, -64.5422, 24)"
+          ],
+          [
+            "1",
+            "none"
+          ],
+          [
+            "0",
+            "matrix(0.92, 0, 0, 0.92, 0, 0)"
+          ],
+          [
+            "0",
+            "matrix(0.82, 0, 0, 0.82, 0, 0)"
+          ]
+        ],
+        "sha256": "82d34ad19539128226a2a8b9b0fd50d1cefa1590f841ae3a4f075771dda20610"
+      },
+      {
+        "second": 4,
+        "style": [
+          [
+            "0",
+            "matrix(0.16, 0, 0, 0.16, 0, 64)"
+          ],
+          [
+            "1",
+            "matrix(1, 0, 0, 1, -12.1655, -12.9238)"
+          ],
+          [
+            "1",
+            "none"
+          ],
+          [
+            "0",
+            "matrix(0.92, 0, 0, 0.92, 0, 0)"
+          ],
+          [
+            "0",
+            "matrix(0.82, 0, 0, 0.82, 0, 0)"
+          ]
+        ],
+        "sha256": "efa51004f48caf9629e801507aa38f0f242d32318a44fee49d129ba7ccf6604c"
+      },
+      {
+        "second": 6,
+        "style": [
+          [
+            "0",
+            "matrix(0.16, 0, 0, 0.16, 0, 64)"
+          ],
+          [
+            "0",
+            "matrix(1, 0, 0, 1, 44.2575, -26)"
+          ],
+          [
+            "1",
+            "matrix(0.971111, 0, 0, 0.971111, 0, 0)"
+          ],
+          [
+            "0",
+            "matrix(0.92, 0, 0, 0.92, 0, 0)"
+          ],
+          [
+            "0",
+            "matrix(0.82, 0, 0, 0.82, 0, 0)"
+          ]
+        ],
+        "sha256": "c64f2573e24b6b5dde8b85e9b6b8265df6977f0a85f3002fb905dbc190ff1f93"
+      },
+      {
+        "second": 8,
+        "style": [
+          [
+            "0",
+            "matrix(0.16, 0, 0, 0.16, 0, 64)"
+          ],
+          [
+            "0",
+            "matrix(1, 0, 0, 1, 44.2575, -26)"
+          ],
+          [
+            "1",
+            "none"
+          ],
+          [
+            "1",
+            "none"
+          ],
+          [
+            "1",
+            "none"
+          ]
+        ],
+        "sha256": "1a7ac0d8a75d130a7569a6262e34f1ed33a7fdf31b07a2288b9369b8f9d3d326"
+      }
+    ]
+  },
+  "browsers": {
+    "Chromium": {
+      "heroTime": 0.3321,
+      "proof": true,
+      "playingAtOnce": 1,
+      "visualScrollSnap": true
+    },
+    "WebKit": {
+      "heroTime": 0.7865271,
+      "proof": true,
+      "playingAtOnce": 1,
+      "visualScrollSnap": true
+    }
+  }
+}

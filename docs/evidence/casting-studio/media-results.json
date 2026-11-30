@@ -1,0 +1,354 @@
+{
+  "stills": [
+    {
+      "file": "front-1200.avif",
+      "width": 1200,
+      "height": 1500,
+      "bytes": 68512,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "front-1200.webp",
+      "width": 1200,
+      "height": 1500,
+      "bytes": 81412,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "front-480.avif",
+      "width": 480,
+      "height": 600,
+      "bytes": 15691,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "front-480.webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 20198,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "front-720.avif",
+      "width": 720,
+      "height": 900,
+      "bytes": 30296,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "front-720.webp",
+      "width": 720,
+      "height": 900,
+      "bytes": 37362,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "front.png",
+      "width": 2048,
+      "height": 2560,
+      "bytes": 2155572,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "side-1200.avif",
+      "width": 1200,
+      "height": 1500,
+      "bytes": 42548,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "side-1200.webp",
+      "width": 1200,
+      "height": 1500,
+      "bytes": 50822,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "side-480.avif",
+      "width": 480,
+      "height": 600,
+      "bytes": 11407,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "side-480.webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 14310,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "side-720.avif",
+      "width": 720,
+      "height": 900,
+      "bytes": 18987,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "side-720.webp",
+      "width": 720,
+      "height": 900,
+      "bytes": 24170,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "side.png",
+      "width": 2048,
+      "height": 2560,
+      "bytes": 1353166,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "back-1200.avif",
+      "width": 1200,
+      "height": 1500,
+      "bytes": 48293,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "back-1200.webp",
+      "width": 1200,
+      "height": 1500,
+      "bytes": 63512,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "back-480.avif",
+      "width": 480,
+      "height": 600,
+      "bytes": 12787,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "back-480.webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 17450,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "back-720.avif",
+      "width": 720,
+      "height": 900,
+      "bytes": 21833,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "back-720.webp",
+      "width": 720,
+      "height": 900,
+      "bytes": 29920,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "back.png",
+      "width": 2048,
+      "height": 2560,
+      "bytes": 1707608,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "file": "city.mp4",
+      "bytes": 333212,
+      "seconds": 5.0,
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "file": "city.webm",
+      "bytes": 189386,
+      "seconds": 5.0,
+      "codec_name": "vp9",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "file": "hero.mp4",
+      "bytes": 592725,
+      "seconds": 6.625,
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "file": "hero.webm",
+      "bytes": 528395,
+      "seconds": 6.625,
+      "codec_name": "vp9",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "file": "kitchen.mp4",
+      "bytes": 268173,
+      "seconds": 5.0,
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "file": "kitchen.webm",
+      "bytes": 148042,
+      "seconds": 5.0,
+      "codec_name": "vp9",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "file": "station.mp4",
+      "bytes": 271713,
+      "seconds": 5.0,
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "file": "station.webm",
+      "bytes": 164004,
+      "seconds": 5.0,
+      "codec_name": "vp9",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "file": "hero-small.mp4",
+      "bytes": 234529,
+      "seconds": 6.625,
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "file": "hero-small.webm",
+      "bytes": 161726,
+      "seconds": 6.625,
+      "codec_name": "vp9",
+      "codec_type": "video",
+      "width": 360,
+      "height": 640
+    }
+  ],
+  "posters": {
+    "city-poster.webp": 26180,
+    "hero-poster.webp": 22472,
+    "kitchen-poster.webp": 21192,
+    "station-poster.webp": 23986
+  }
+}
