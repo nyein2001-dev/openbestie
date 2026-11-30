@@ -1,7 +1,7 @@
 ## Decisions made
 
 - **Assumption.** Launch Open Bestie on Dec 10 as a single-seller digital character shop for independent creators casting recurring shorts.
-- **Assumption.** Sell one original nonhuman character per purchase. Demonstrate it in two shots in the tested Kling workflow and show the actual inputs, price and commercial rights.
+- **Assumption.** Introduce each original nonhuman character as a **Bestie**. Sell the downloadable character pack under a nonexclusive license. Show the Bestie in two shots from the tested Kling workflow alongside the inputs, price and rights.
 - **Estimate.** Target 500 measured visitors, ten retained paying customers and $190 gross by Dec 30. Close the calendar-month accounts on Dec 31. Record Thai bank settlement separately.
 - **Assumption.** Authorize at most $69 in startup and December operating spend, before per-order deductions. Increase investment only when actual paid decisions support it.
 
@@ -15,7 +15,7 @@ The canvas uses Ash Maurya's nine business-model questions. Commercial choices b
 |---|---|
 | **Customer segments** | One early buyer is a short-form creator with a recurring series, an upcoming role, an eligible video-tool account and the freedom to cast a nonexclusive character. |
 | **Problem** | Creating references takes effort, and identity can drift between shots. The question that matters for sales is whether the creator wants one of these particular characters. **Fact.** A creator reported reusing reference images across a real edit. A free library already offers character references. [Creator workflow](https://www.reddit.com/r/aivideo/comments/1s3hg5n/keeping_2_characters_consistent_across_ai_video/) · [Free alternative](https://turnaroundsheet.com/) (accessed 2026-11-26). |
-| **Unique value proposition** | Cast the character after seeing it perform. The buyer can compare the source reference with two actual shots and download the inputs that produced them. |
+| **Unique value proposition** | **Meet the Besties** invites creators to find a character for their next story. **Get to know [name]** shows that Bestie in two shots so the creator can decide whether to cast them and purchase the pack used to make the demo. |
 | **Solution** | Three original cast members. Each ZIP contains three separate PNG views, two copyable prompts, quick-start and one commercial license. Show a dated two-shot example per pack on the storefront. |
 | **Channels** | Small tutorial partners, direct opt-in conversations, permitted posts in existing creator communities, and owned demonstrations. Spend up to 24 acquisition hours across these four. |
 | **Revenue streams** | One-time, direct sales of licensed character packs. $29 standard. A single opening discount makes the first ten pack units across the shop $19. One purchaser can commercially distribute finished videos. |

@@ -1,6 +1,6 @@
 ## Decisions made
 
-- **Assumption —** A buyer can select among three characters by looking at the cards and the two-shot demonstrations. Put that choice on the home page.
+- **Assumption —** Put “Meet the Besties” on the home page. Each Bestie has a card, a two-shot demonstration and a “Get to know [name]” link so a creator can compare three characters.
 - **Assumption —** Build the storefront and a small owner panel. Buy checkout, payment, delivery and receipt recovery from Gumroad. Use the owner's existing support email.
 - **Estimate —** Reserve 60 engineering hours, 24 founder hours and 14 hours of contingency across Nov 27–Dec 10. Both work streams belong to the same person.
 - **Assumption —** A verified payment, usable download and truthful demo take precedence over catalog polish. A launch pack must clear the rights and reproducibility checks in [08](08-product-requirements.md).
@@ -12,10 +12,10 @@
 | Candidate and decision | Hours | Days | What earns the time |
 | --- | ---: | ---: | --- |
 | In — production and preview environments, database, owner authentication | 6 | 0.86 | A public store and an owner-only editing path. Deny anonymous writes on every hostname. |
-| In — home, three-card catalog, responsive media, featured two-shot proof | 8 | 1.14 | A stranger sees what the character looks like across shots and can choose one. |
+| In — home, three-card catalog, responsive media, featured two-shot proof | 8 | 1.14 | A stranger sees the same Bestie in two shots and can open its character pack. |
 | In — shareable character detail, contents, dimensions, workflow, license, refund and support text | 6 | 0.86 | Resolve “what do I get?” and “can I use this?” before payment. |
-| In — direct guest checkout, authoritative USD prices, shared ten-pack launch discount | 4 | 0.57 | Use Gumroad's single-item buy route and native offer cap. |
-| In — private ZIP, purchase receipt, optional library and recovery instructions | 3 | 0.43 | A guest gets the file immediately and can retrieve it again. |
+| In — direct guest checkout, authoritative USD prices, shared ten-pack launch discount | 4 | 0.57 | “Adopt [name]” for a designated pet or mascot and “Unlock character pack” for other Besties open the native Gumroad checkout. Show the price and destination beside the action. |
+| In — private ZIP, purchase receipt, optional library and recovery instructions | 3 | 0.43 | A guest gets the ZIP from Gumroad. “My Squad” gives returning buyers “Download character pack” instructions and receipt recovery. |
 | In — owner product form, preview, publish/unpublish and price change procedure | 7 | 1.00 | Maintain the three listings without editing code or duplicating an order system. |
 | In — native order search, receipt resend, refunds, buyer support and export | 2 | 0.29 | Owner can resolve a failed delivery and reconcile money. |
 | In — one feedback form, opt-in to a reply/research, private owner inbox | 4 | 0.57 | One route for purchase blockers, post-use outcomes and interview volunteers. |
@@ -42,8 +42,8 @@
 | Candidate | Decision | Days | Reason |
 | --- | --- | ---: | --- |
 | Keyword/vector search, filters, sort, recommendations, pagination | Out | 2–4 | All three listings fit on one screenful or a short mobile scroll. |
-| Six categories, themed collections, alternative “adopt/squad” navigation | Out | 0.5–1 | Three products can be compared directly using familiar purchase language. |
-| Cart, bundles, subscriptions, upsells, pay-what-you-want, multi-seat or exclusive pricing | Out | 2–5 | One SKU and one commercial license solve the single-character purchase. |
+| Separate category and collection pages | Out | 0.5–1 | The “Meet the Besties” shelf can show all three packs directly. |
+| Cart, bundles, subscriptions, upsells, pay-what-you-want, multi-seat or exclusive pricing | Out | 2–5 | One SKU and one commercial license cover each purchase. Use “Add [name] to your squad” as a purchase invitation above the single-pack checkout action. |
 | Custom payment fields, customer passwords, custom library, download tokens and fulfillment webhooks | Out | 4–8 | Native checkout, receipts and optional library cover the purchase lifecycle. |
 | Reviews, likes, wishlists, saved searches, buyer profiles, wishlisting reminders | Out | 2–4 | Unused affordances or empty ratings weaken the only evidence available today, the product itself. |
 | 3D viewer, WebGL, looping video wallpaper, parallax, sound, AR try-on | Out | 2–5 | The delivered product is a 2D reference pack. A real clip and stills show its behavior. |

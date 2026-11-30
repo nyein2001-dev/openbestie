@@ -7,7 +7,7 @@
 
 # Open Bestie | Business overview
 
-**Assumption — value proposition.** “Cast a character for your next two shots. See the same character in two scenes, then download the references and prompts used to make them.” A buyer can inspect identity, silhouette and markings before risking a paid generation. The seller promises the specified inputs and shows one observed result. The buyer supplies a compatible tool account and generation credits.
+**Assumption — value proposition.** “Meet your next Bestie. See your character in two scenes, then download the references and prompts used to make them.” A Bestie is a ready-to-use digital character for AI video. A buyer can inspect identity, silhouette and markings before risking a paid generation. The seller promises the specified inputs and shows one observed result. The buyer supplies a compatible tool account and generation credits.
 
 **Fact — why now.** Kling documents a workflow that binds a subject from two to four reference images. A creator independently describes reusing the same references across shots. These are evidence of a workable input format and a real task. Neither measures demand for this store. [Kling model guide](https://kling.ai/quickstart/klingai-video-3-model-user-guide) · [Creator workflow](https://www.reddit.com/r/aivideo/comments/1s3hg5n/keeping_2_characters_consistent_across_ai_video/) (accessed 2026-11-26).
 
@@ -18,8 +18,10 @@
 | Decision | Alternative considered | Reason |
 |---|---|---|
 | **Assumption.** Start with creators who choose their cast and publish repeated scenes. | Agencies sourcing a proprietary brand mascot. | Nonexclusive stock fits a creator with an open role. A brand seeking sole ownership would buy a different license and require a different sales process. |
-| **Assumption.** Show three characters on one shelf. Use “View character”, “Buy pack” and “Downloads”. | Six categories, narrative collections, “adopt” and “squad” labels. | Three items can be scanned together. Each borrowed label adds a decision before the buyer sees the actual assets and terms. |
+| **Assumption.** Show the three characters together under “Meet the Besties”. Each card says “Get to know [name]” and opens that Bestie’s pack details. | Six categories and separate narrative collections. | A creator can compare all three at a glance and recognize each character by name. |
 | **Assumption.** Show source views, two scene examples, tested mode/date, price and refund terms. | A broad “works with Kling, Flow and Seedance” claim or a prompt-only PDF. | Buyers can inspect the actual input and result. Only a documented, repeatable workflow earns a compatibility claim. |
+
+**Founder’s brand direction.** A creator meets a fictional cast member and pays for the files needed to cast them. Use the Bestie’s name when describing their role in the story and “character pack” when describing the sale. Use “Adopt [name]” for a pet or mascot and “Unlock character pack” for other characters. Show the price and nonexclusive digital license beside the action that opens Gumroad checkout. “My Squad” helps buyers find their purchases through their Gumroad receipt or library. The download action is “Download character pack”. [Founder’s vocabulary](../open-bestie.md)
 
 ### The December scorecard
 
