@@ -44,7 +44,9 @@
   document.addEventListener(
     "playing",
     (event) => {
-      if (!played && event.target instanceof HTMLVideoElement) {
+      if (!(event.target instanceof HTMLVideoElement)) return;
+      const mode = event.target.dataset.playback;
+      if (!played && (!mode || mode === "manual")) {
         played = true;
         window.plausible("proof_play");
       }

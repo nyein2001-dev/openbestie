@@ -1,0 +1,23 @@
+{
+  "version": "13.6.0",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "mode": "Loopback Worker with production headers",
+  "scores": {
+    "performance": 60,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "lcpMs": 2447.9491,
+  "tbtMs": 3361.5,
+  "cls": 0,
+  "heroPosterBytes": 22472,
+  "initialTransferExcludingVideoBytes": 269623,
+  "videoRequests": [
+    {
+      "path": "hero-small.mp4?v=2",
+      "bytes": 235182
+    }
+  ]
+}
