@@ -94,6 +94,12 @@ function Clip({
         tabindex={mode === "manual" ? 0 : undefined}
         aria-label={label}
       >
+        {(mode === "hero" || mode === "story") && (
+          <>
+            <source src={heroClip.smallMp4} type="video/mp4" media="(max-width: 639px)" />
+            <source src={heroClip.smallWebm} type="video/webm" media="(max-width: 639px)" />
+          </>
+        )}
         <source src={mp4} type={mp4.endsWith(".webm") ? "video/webm" : "video/mp4"} />
         {webm && <source src={webm} type="video/webm" />}
         {captions && <track kind="captions" label="English" srclang="en" src={captions} />}

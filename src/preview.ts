@@ -25,6 +25,8 @@ export const heroClip = {
   poster: previewAsset("hero-poster.webp"),
   mp4: previewAsset("hero.mp4"),
   webm: previewAsset("hero.webm"),
+  smallMp4: previewAsset("hero-small.mp4"),
+  smallWebm: previewAsset("hero-small.webm"),
 } as const;
 
 export const previewScenes = [

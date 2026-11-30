@@ -2147,7 +2147,7 @@ button:focus > .tip,
     left: 0;
   }
 }
-@media (max-width: 430px) {
+@media (min-width: 360px) and (max-width: 430px) {
   .home .header-inner {
     width: calc(100% - 24px);
     min-height: 56px;
@@ -2165,6 +2165,8 @@ button:focus > .tip,
   .home .header-inner .pill {
     padding-inline: 7px;
   }
+}
+@media (max-width: 430px) {
   .story-stage {
     grid-template-columns: minmax(0, 1fr);
     --route-start: inset(0 0 100% 0);
