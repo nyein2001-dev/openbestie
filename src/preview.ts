@@ -3,14 +3,18 @@ export const previewBestie = {
   isPreview: true,
   name: "Poe",
   summary: "a stylized bear mascot in a tall lemon paper cap, brass spectacles, a navy coat and a mint scarf",
-  tint: "lemon",
+  tint: "sky",
 } as const;
 
 export const previewWidths = [480, 720, 1200] as const;
 export type PreviewView = "front" | "side" | "back";
 
+export function previewAsset(file: string) {
+  return `/preview/${file}?v=2`;
+}
+
 export function viewSrc(view: PreviewView, width: number, ext: "avif" | "webp") {
-  return `/preview/${view}-${width}.${ext}`;
+  return previewAsset(`${view}-${width}.${ext}`);
 }
 
 export function viewAlt(view: "Front" | "Side" | "Back") {
@@ -18,32 +22,32 @@ export function viewAlt(view: "Front" | "Side" | "Back") {
 }
 
 export const heroClip = {
-  poster: "/preview/hero-poster.webp",
-  mp4: "/preview/hero.mp4",
-  webm: "/preview/hero.webm",
+  poster: previewAsset("hero-poster.webp"),
+  mp4: previewAsset("hero.mp4"),
+  webm: previewAsset("hero.webm"),
 } as const;
 
 export const previewScenes = [
   {
     id: "kitchen",
     label: "Sunny kitchen",
-    poster: "/preview/kitchen-poster.webp",
-    mp4: "/preview/kitchen.mp4",
-    webm: "/preview/kitchen.webm",
+    poster: previewAsset("kitchen-poster.webp"),
+    mp4: previewAsset("kitchen.mp4"),
+    webm: previewAsset("kitchen.webm"),
   },
   {
     id: "city",
     label: "Neon street",
-    poster: "/preview/city-poster.webp",
-    mp4: "/preview/city.mp4",
-    webm: "/preview/city.webm",
+    poster: previewAsset("city-poster.webp"),
+    mp4: previewAsset("city.mp4"),
+    webm: previewAsset("city.webm"),
   },
   {
     id: "station",
     label: "Space station",
-    poster: "/preview/station-poster.webp",
-    mp4: "/preview/station.mp4",
-    webm: "/preview/station.webm",
+    poster: previewAsset("station-poster.webp"),
+    mp4: previewAsset("station.mp4"),
+    webm: previewAsset("station.webm"),
   },
 ] as const;
 

@@ -24,6 +24,7 @@ import {
   Refunds,
   TextPage,
 } from "./pages";
+import { heroClip } from "./preview";
 import {
   accessKeys,
   analyticsScript,
@@ -328,15 +329,15 @@ export function createApp(keys = accessKeys) {
           home: true,
           social: characters[0]?.details.social,
           socialAlt: characters[0]?.details.socialAlt,
-          preloadImage: characters[0] ? undefined : "/preview/hero-poster.webp",
+          preloadImage: characters[0] ? undefined : heroClip.poster,
         },
-        <Home env={c.env} catalog={characters} offer={offer} />,
+        <Home catalog={characters} offer={offer} />,
       );
     } catch {
       return render(
         c,
         { title: "Open Bestie", path: "/", description, home: true },
-        <Home env={c.env} catalog={[]} offer={defaultOffer} catalogError />,
+        <Home catalog={[]} offer={defaultOffer} catalogError />,
         503,
       );
     }

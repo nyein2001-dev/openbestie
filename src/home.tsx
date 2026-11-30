@@ -2,6 +2,7 @@ import { Icon, type IconName } from "./icons";
 import {
   heroClip,
   type PreviewView,
+  previewAsset,
   previewBestie,
   previewScenes,
   previewWidths,
@@ -9,7 +10,7 @@ import {
   viewAlt,
   viewSrc,
 } from "./preview";
-import type { Character, Env, Offer } from "./store";
+import type { Character, Offer } from "./store";
 import { offerText } from "./store";
 
 const mediaPath = (key?: string) => `/media/${key}`;
@@ -19,23 +20,26 @@ const packIcons = [
   ["book_open", "1 guide"],
   ["seal_check", "1 license"],
 ] as const satisfies readonly (readonly [IconName, string])[];
+const views = ["front", "side", "back"] as const;
 
 function Cutout({
   view,
   priority = false,
   decorative = false,
+  sizes = "120px",
 }: {
   view: PreviewView;
   priority?: boolean;
   decorative?: boolean;
+  sizes?: string;
 }) {
   const label = view === "front" ? "Front" : view === "side" ? "Side" : "Back";
   const set = (ext: "avif" | "webp") =>
     previewWidths.map((width) => `${viewSrc(view, width, ext)} ${width}w`).join(", ");
   return (
     <picture>
-      <source type="image/avif" srcset={set("avif")} sizes="(min-width: 1024px) 220px, 42vw" />
-      <source type="image/webp" srcset={set("webp")} sizes="(min-width: 1024px) 220px, 42vw" />
+      <source type="image/avif" srcset={set("avif")} sizes={sizes} />
+      <source type="image/webp" srcset={set("webp")} sizes={sizes} />
       <img
         src={viewSrc(view, 720, "webp")}
         alt={decorative ? "" : viewAlt(label)}
@@ -54,30 +58,53 @@ function Clip({
   poster,
   mp4,
   webm,
-  priority = false,
+  mode = "proof",
+  captions = "/preview/silent.vtt",
 }: {
   label: string;
   poster: string;
   mp4: string;
-  webm: string;
-  priority?: boolean;
+  webm?: string;
+  mode?: "hero" | "proof" | "story" | "manual";
+  captions?: string;
 }) {
   return (
-    <video
-      poster={poster}
-      preload="none"
-      controls
-      muted
-      playsinline
-      width="720"
-      height="1280"
-      fetchpriority={priority ? "high" : "auto"}
-      aria-label={label}
-    >
-      <source src={mp4} type="video/mp4" />
-      <source src={webm} type="video/webm" />
-      <track kind="captions" label="English" srclang="en" src="/preview/silent.vtt" />
-    </video>
+    <div class="clip">
+      {mode === "proof" && (
+        <img
+          class="clip-poster"
+          src={poster}
+          width="720"
+          height="1280"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+      <video
+        data-playback={mode}
+        data-poster={mode === "proof" ? poster : undefined}
+        poster={mode === "proof" ? undefined : poster}
+        preload="none"
+        muted
+        loop={mode === "hero"}
+        playsinline
+        width="720"
+        height="1280"
+        tabindex={mode === "manual" ? 0 : undefined}
+        aria-label={label}
+      >
+        <source src={mp4} type={mp4.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+        {webm && <source src={webm} type="video/webm" />}
+        {captions && <track kind="captions" label="English" srclang="en" src={captions} />}
+      </video>
+      {mode !== "story" && (
+        <button class="clip-control" type="button" aria-label={`Play: ${label}`} hidden>
+          <Icon name="play" />
+          <Icon name="pause" />
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -96,10 +123,10 @@ function Ribbon() {
 
 function Ghost({ testing = false }: { testing?: boolean }) {
   return (
-    <div class="ghost-slot">
+    <div class="ghost-slot" aria-hidden="true">
       {testing && <p class="chip">In testing</p>}
-      <div class="ghost" aria-hidden="true">
-        <img src="/preview/ghost.svg" alt="" width="960" height="1200" />
+      <div class="ghost">
+        <img src={previewAsset("ghost.svg")} alt="" width="960" height="1200" />
       </div>
     </div>
   );
@@ -203,114 +230,194 @@ function Shelf({
   );
 }
 
-const packTips = [
-  ["Front", "A separate full-body front reference."],
-  ["Side", "The same character from the side."],
-  ["Back", "The same character from behind."],
-  ["Prompt", "A copyable shot prompt. The words stay in the ZIP."],
-  ["Prompt", "A second shot prompt, also supplied in the ZIP."],
-  ["Guide", "Where to upload each reference."],
-  ["License", "Nonexclusive use of finished videos. No source resale."],
+const viewTips = [
+  ["Front", "Full-body front reference."],
+  ["Side", "Full-body side reference."],
+  ["Back", "Full-body back reference."],
 ] as const;
 
-function PackVisual({ feature }: { feature?: Character }) {
-  const shots = feature
-    ? [feature.details.shot1, feature.details.shot2, feature.details.crop].filter(Boolean)
-    : [];
+function References({ feature }: { feature?: Character }) {
+  const shots = [feature?.details.shot1, feature?.details.shot2, feature?.details.crop];
+  return views.map((view, index) => <Reference view={view} shot={shots[index]} />);
+}
+
+function Reference({ view, shot }: { view: PreviewView; shot?: string }) {
+  return shot ? (
+    <img src={mediaPath(shot)} alt="" width="640" height="360" loading="lazy" />
+  ) : (
+    <Cutout view={view} decorative />
+  );
+}
+
+function PromptChip() {
   return (
-    <div class={`explode${feature ? "" : " has-preview"}`}>
-      {packTips.slice(0, 6).map(([label, tip], index) => (
-        <button type="button" class="pack-item" aria-describedby={`pack-tip-${index}`}>
-          <span class="pack-art" aria-hidden="true">
-            {!feature && index < 3 && (
-              <Cutout view={(["front", "side", "back"] as const)[index]} decorative />
-            )}
-            {feature && shots[index] && index < 3 && (
-              <img src={mediaPath(shots[index])} alt="" width="640" height="360" loading="lazy" />
-            )}
-            {index === 3 || index === 4 ? <span class="shimmer" /> : null}
-            {index === 5 ? <Icon name="book_open" /> : null}
+    <span class="prompt-chip" aria-hidden="true">
+      <span class="shimmer" />
+    </span>
+  );
+}
+
+function PackVisual({ feature }: { feature?: Character }) {
+  const shots = [feature?.details.shot1, feature?.details.shot2, feature?.details.crop];
+  return (
+    <div class="explode">
+      {viewTips.map(([label, tip], index) => (
+        <button type="button" class="pack-item pack-view" aria-describedby={`pack-tip-${label}`}>
+          <span class="pack-art cutout" aria-hidden="true">
+            <Reference view={views[index]} shot={shots[index]} />
           </span>
           <span>{label}</span>
-          <span class="tip" id={`pack-tip-${index}`} role="tooltip">
+          <span class="tip" id={`pack-tip-${label}`} role="tooltip">
             {tip}
           </span>
         </button>
       ))}
-      <button type="button" class="pack-item seal" aria-describedby="pack-tip-seal">
-        <Icon name="seal_check" />
-        <span>License</span>
-        <span class="tip" id="pack-tip-seal" role="tooltip">
-          {packTips[6][1]}
+      <div class="pack-item pack-prompts">
+        <div class="prompt-pair">
+          {[1, 2].map((number) => (
+            <button
+              type="button"
+              aria-label={`Prompt ${number}`}
+              aria-describedby={`pack-tip-prompt-${number}`}
+            >
+              <PromptChip />
+              <span
+                class="tip"
+                id={`pack-tip-prompt-${number}`}
+                role="tooltip"
+              >{`Shot prompt ${number} is in the ZIP.`}</span>
+            </button>
+          ))}
+        </div>
+        <span>2 prompts</span>
+      </div>
+      {(
+        [
+          ["book_open", "Guide", "Shows where to upload each view."],
+          ["seal_check", "License", "Covers commercial use of finished videos."],
+        ] as const
+      ).map(([icon, label, tip]) => (
+        <button type="button" class="pack-item" aria-describedby={`pack-tip-${label}`}>
+          <span class="pack-art">
+            <Icon name={icon} />
+          </span>
+          <span>{label}</span>
+          <span class="tip" id={`pack-tip-${label}`} role="tooltip">
+            {tip}
+          </span>
+        </button>
+      ))}
+      <details class="pack-zip" open>
+        <summary class="zip-tile" aria-describedby="pack-tip-zip">
+          <Icon name="archive" /> ZIP
+        </summary>
+        <span class="tip" id="pack-tip-zip" role="tooltip">
+          Opens to show the pack contents.
         </span>
-      </button>
+      </details>
     </div>
   );
 }
 
-function Story({ poster }: { poster?: string }) {
+function Story({ feature }: { feature?: Character }) {
+  const poster = feature ? mediaPath(feature.details.shot1) : heroClip.poster;
+  const scenes = feature
+    ? [feature.details.shot1, feature.details.shot2, feature.details.crop].filter(Boolean).map(mediaPath)
+    : previewScenes.map((scene) => scene.poster);
   return (
     <section id="how-it-works" class="band story" aria-labelledby="how-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="how-title">From pack to video</h2>
-          <button type="button" class="story-control" aria-pressed="false">
+          <button type="button" class="story-control" hidden>
             Play
           </button>
         </div>
-        <ol class="beats">
-          <li>Pick</li>
-          <li>Unzip</li>
-          <li>Upload</li>
-          <li>Generate</li>
-        </ol>
         <div class="story-stage">
-          <div class="zone zone-pack" aria-hidden="true">
-            <div class="cone" />
-            <div class="floor" />
-            <div class="deal">
-              <span class="mini" />
-              <span class="mini" />
-              <span class="mini" />
-              <span class="chip-bar" />
-              <span class="chip-bar" />
-              <span class="booklet" />
-              <span class="stamp" />
-            </div>
-            <span class="zip-tile">ZIP</span>
-          </div>
-          <svg class="route route-h" viewBox="0 0 160 80" aria-hidden="true">
-            <path d="M8 58 C50 58 90 18 152 22" />
-          </svg>
-          <svg class="route route-v" viewBox="0 0 80 160" aria-hidden="true">
-            <path d="M40 8 C40 50 18 90 40 152" />
-          </svg>
-          <div class="zone zone-tool" aria-hidden="true">
-            <div class="tool-window">
-              <span class="tool-bar">Video tool</span>
-              <span class="slots">
-                <i />
-                <i />
-                <i />
+          <div class="story-step">
+            <h3 class="beat">Pick</h3>
+            <div class="zone zone-pack" aria-hidden="true">
+              <div class="cone" />
+              <div class="floor" />
+              <div class="deal">
+                <div class="mini-views cutout">
+                  <References feature={feature} />
+                </div>
+                <div class="extras">
+                  <PromptChip />
+                  <PromptChip />
+                  <span class="booklet">
+                    <Icon name="book_open" />
+                  </span>
+                  <span class="stamp">
+                    <Icon name="seal_check" />
+                  </span>
+                </div>
+              </div>
+              <span class="zip-tile">
+                <Icon name="archive" /> ZIP
               </span>
+            </div>
+          </div>
+          <div class="story-step">
+            <h3 class="beat">Unzip</h3>
+            <div class="zone zone-download" aria-hidden="true">
+              <svg class="route route-h" viewBox="0 0 160 80" aria-hidden="true">
+                <path d="M8 58 C50 58 90 18 152 22" />
+              </svg>
+              <svg class="route route-v" viewBox="0 0 80 160" aria-hidden="true">
+                <path d="M40 8 C40 50 18 90 40 152" />
+              </svg>
+              <span class="zip-tile zip-travel">
+                <Icon name="archive" /> ZIP
+              </span>
+            </div>
+          </div>
+          <div class="story-step">
+            <h3 class="beat">Upload</h3>
+            <div class="zone zone-tool" aria-hidden="true">
+              <span class="tool-bar">Video tool</span>
+              <div class="slots cutout">
+                {References({ feature }).map((reference) => (
+                  <div class="slot">
+                    {reference}
+                    <span class="slot-check">
+                      <Icon name="seal_check" />
+                    </span>
+                  </div>
+                ))}
+              </div>
               <span class="prompt-bar">
-                <b />
+                <PromptChip />
+                <span class="prompt-lines" />
               </span>
               <span class="gen">Generate</span>
             </div>
           </div>
-          <div class="zone zone-result">
-            <figure class="phone still">
-              {poster ? (
+          <div class="story-step">
+            <h3 class="beat">Generate</h3>
+            <div class="zone zone-result" aria-hidden="true">
+              <div class="phone still">
                 <img src={poster} alt="" width="720" height="1280" loading="lazy" />
-              ) : (
-                <span class="still-fallback" />
-              )}
-            </figure>
-            <div class="thumbs" aria-hidden="true">
-              <span />
-              <span />
-              <span />
+                {!feature && (
+                  <Clip
+                    label="Story preview"
+                    mode="story"
+                    poster={poster}
+                    mp4={heroClip.mp4}
+                    webm={heroClip.webm}
+                  />
+                )}
+              </div>
+              <div class="thumbs">
+                {scenes.map((src, index) => (
+                  <div class="scene-pair">
+                    <Reference view={views[index]} shot={feature ? src : undefined} />
+                    <span class="scene-link" />
+                    <img src={src} width="720" height="1280" alt="" loading="lazy" />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -324,7 +431,7 @@ const trust = [
   [
     "briefcase",
     "Commercial use",
-    "The nonexclusive license permits commercial use of finished videos and restricts resale or redistribution of source files.",
+    "The nonexclusive license permits commercial use of finished videos and prohibits resale or redistribution of source files.",
     "/license",
     "Read the license",
   ],
@@ -353,12 +460,10 @@ const trust = [
 ] as const;
 
 export function Home({
-  env,
   catalog,
   offer,
   catalogError = false,
 }: {
-  env: Env;
   catalog: Character[];
   offer: Offer;
   catalogError?: boolean;
@@ -369,7 +474,7 @@ export function Home({
     <>
       <section class="hero" aria-labelledby="home-title">
         <div class="hero-copy">
-          <p class="micro float">Character packs for AI video</p>
+          <p class="micro">Character packs for AI video</p>
           <h1 id="home-title">Meet your next main character.</h1>
           {feature ? (
             <>
@@ -426,26 +531,13 @@ export function Home({
             {feature.details.clip && (
               <details class="play-proof phone">
                 <summary>Play the two-shot clip</summary>
-                <video
-                  aria-label="Two-shot demonstration"
-                  controls
-                  muted
-                  playsinline
-                  preload="none"
-                  width="640"
-                  height="360"
+                <Clip
+                  label="Two-shot demonstration"
+                  mode="manual"
                   poster={mediaPath(feature.details.shot1)}
-                  src={mediaPath(feature.details.clip)}
-                >
-                  {feature.details.captions && (
-                    <track
-                      kind="captions"
-                      label="English"
-                      srclang="en"
-                      src={mediaPath(feature.details.captions)}
-                    />
-                  )}
-                </video>
+                  mp4={mediaPath(feature.details.clip)}
+                  captions={feature.details.captions ? mediaPath(feature.details.captions) : ""}
+                />
                 {feature.details.clipDescription && <p>{feature.details.clipDescription}</p>}
                 <p class="proof-meta">
                   Generated with Kling AI · {feature.details.model} · {feature.details.mode} ·{" "}
@@ -462,15 +554,15 @@ export function Home({
         ) : (
           <div class="stage">
             <div class="floor" aria-hidden="true" />
-            <div class="fan">
+            <div class="fan cutout">
               <div class="fan-card fan-side">
-                <Cutout view="side" />
+                <Cutout view="side" sizes="(min-width: 1024px) 200px, 27vw" />
               </div>
               <div class="fan-card fan-front">
-                <Cutout view="front" priority />
+                <Cutout view="front" priority sizes="(min-width: 1024px) 200px, 27vw" />
               </div>
               <div class="fan-card fan-back">
-                <Cutout view="back" />
+                <Cutout view="back" sizes="(min-width: 1024px) 200px, 27vw" />
               </div>
             </div>
             <svg class="connector" viewBox="0 0 280 160" aria-hidden="true">
@@ -483,7 +575,7 @@ export function Home({
                 poster={heroClip.poster}
                 mp4={heroClip.mp4}
                 webm={heroClip.webm}
-                priority
+                mode="hero"
               />
             </figure>
             <p class="chip preview-chip">Preview</p>
@@ -493,26 +585,22 @@ export function Home({
       <div class="wrap">
         <Ribbon />
       </div>
-      <section id="characters" class="band shelf">
+      <section id="characters" class="band shelf" data-ambient>
         <div class="wrap">
           <h2 id="besties">Meet the Besties</h2>
           <Shelf catalog={catalog} offer={offer} catalogError={catalogError} />
         </div>
       </section>
-      <section id="pack" class="band" aria-labelledby="pack-title">
+      <section id="pack" class="band" aria-labelledby="pack-title" data-ambient>
         <div class="wrap">
           <h2 id="pack-title">Inside every pack</h2>
           <p class="micro">3 views · 2 prompts · Quick-start · License</p>
           <PackVisual feature={feature} />
-          <p>
-            Unzip the pack, upload the references where the guide specifies, then generate with one of the
-            supplied prompts. You supply your own eligible Kling AI account and generation credits. Public
-            proof stays on the store. The download contains the reference files and instructions.
-          </p>
+          <p>Unzip, upload the references, and generate.</p>
           {feature && <a href={`/characters/${feature.slug}#pack-contents`}>See exact files and workflow</a>}
         </div>
       </section>
-      <Story poster={feature ? undefined : heroClip.poster} />
+      <Story feature={feature} />
       <section id="proof" class="band" aria-labelledby="proof-title">
         <div class="wrap">
           <div class="section-head">
@@ -556,17 +644,13 @@ export function Home({
                     />
                   </div>
                   <figcaption>
-                    <span class="refs" aria-hidden="true">
-                      <img
-                        src={viewSrc("front", 480, "webp")}
-                        alt=""
-                        width="480"
-                        height="600"
-                        loading="lazy"
-                      />
-                      <Icon name="arrow_right" />
+                    <span class="proof-label">
+                      <span class="refs cutout" aria-hidden="true">
+                        <References />
+                        <Icon name="arrow_right" />
+                      </span>
+                      {scene.label}
                     </span>
-                    {scene.label}
                     <span class="chip">{proofTag}</span>
                   </figcaption>
                 </figure>
@@ -587,9 +671,6 @@ export function Home({
                 </summary>
                 <p>
                   {sentence} <a href={href}>{link}</a>
-                  {env.SELLER_NAME && label === "Secure checkout"
-                    ? ` Original packs by ${env.SELLER_NAME}.`
-                    : ""}
                 </p>
               </details>
             ))}
