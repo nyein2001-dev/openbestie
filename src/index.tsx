@@ -40,6 +40,7 @@ import {
   catalog,
   checkout,
   contexts,
+  defaultOffer,
   type Env,
   type Errors,
   extension,
@@ -72,7 +73,8 @@ const publicPages = [
   "/refunds",
   "/privacy",
 ];
-const staticPaths = new Set(["/site.css", "/analytics.js", "/Geist.woff2", "/Geist-OFL.txt"]);
+const publicFile =
+  /^\/(?:site\.css|analytics\.js|motion\.js|favicon\.svg|Geist\.woff2|Geist-OFL\.txt|fonts\/[a-z0-9.-]+|preview\/[a-z0-9.-]+)$/i;
 const confirmationCookie = "ob-thanks";
 const reporterCookie = "ob-reporter";
 const optOutCookie = "ob-analytics-off";
@@ -313,16 +315,31 @@ export function createApp(keys = accessKeys) {
   });
 
   app.get("/", async (c) => {
-    const [characters, offer] = await Promise.all([catalog(c.env.DB), getOffer(c.env.DB)]);
-    return render(
-      c,
-      {
-        title: "Open Bestie",
-        path: "/",
-        description: "Original nonhuman character reference packs with two-shot proof for AI video creators.",
-      },
-      <Home env={c.env} catalog={characters} offer={offer} />,
-    );
+    const description =
+      "Downloadable character packs for AI video creators. References, prompts, a quick-start and a license.";
+    try {
+      const [characters, offer] = await Promise.all([catalog(c.env.DB), getOffer(c.env.DB)]);
+      return render(
+        c,
+        {
+          title: "Open Bestie",
+          path: "/",
+          description,
+          home: true,
+          social: characters[0]?.details.social,
+          socialAlt: characters[0]?.details.socialAlt,
+          preloadImage: characters[0] ? undefined : "/preview/hero-poster.webp",
+        },
+        <Home env={c.env} catalog={characters} offer={offer} />,
+      );
+    } catch {
+      return render(
+        c,
+        { title: "Open Bestie", path: "/", description, home: true },
+        <Home env={c.env} catalog={[]} offer={defaultOffer} catalogError />,
+        503,
+      );
+    }
   });
   app.get("/characters/:slug", async (c) => {
     const slug = c.req.param("slug");
@@ -760,7 +777,18 @@ export function createApp(keys = accessKeys) {
     return c.redirect(`/admin/feedback/${row.id}?saved=1`, 303);
   });
 
-  app.get("*", (c) => (staticPaths.has(c.req.path) ? c.env.ASSETS.fetch(c.req.raw) : errorPage(c, 404)));
+  app.get("*", async (c) => {
+    if (!publicFile.test(c.req.path)) return errorPage(c, 404);
+    const asset = await c.env.ASSETS.fetch(c.req.raw);
+    if (!asset.ok) return errorPage(c, 404);
+    const headers = new Headers(asset.headers);
+    if (c.req.path.startsWith("/fonts/") || c.req.path.endsWith(".woff2")) {
+      headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    } else if (c.req.path.startsWith("/preview/")) {
+      headers.set("Cache-Control", "public, max-age=86400");
+    }
+    return new Response(asset.body, { status: asset.status, headers });
+  });
   return app;
 }
 

@@ -12,6 +12,7 @@
       "!**/docs",
       "!open-bestie.md",
       "!**/package-lock.json",
+      "!public/motion.js",
       "!**/.wrangler-*.json"
     ]
   },

@@ -29,6 +29,8 @@ interface PageOptions {
   preview?: boolean;
   analytics?: string;
   submitted?: boolean;
+  home?: boolean;
+  preloadImage?: string;
   children: Child;
 }
 
@@ -44,6 +46,8 @@ export function Page({
   preview,
   analytics,
   submitted,
+  home,
+  preloadImage,
   children,
 }: PageOptions) {
   const canonical = env.PUBLIC_URL && path ? new URL(path, env.PUBLIC_URL).href : undefined;
@@ -52,7 +56,8 @@ export function Page({
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <meta name="theme-color" content="#101522" />
+        <meta name="theme-color" content="#0A0E17" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <title>{title === brand ? title : `${title} · ${brand}`}</title>
         {description && <meta name="description" content={description} />}
         {(privatePage || env.STAGE !== "production") && <meta name="robots" content="noindex, nofollow" />}
@@ -64,8 +69,25 @@ export function Page({
           <meta property="og:image" content={new URL(mediaPath(social), canonical).href} />
         )}
         {canonical && socialAlt && <meta property="og:image:alt" content={socialAlt} />}
-        {canonical && social && <meta name="twitter:card" content="summary_large_image" />}
+        {canonical && !social && home && (
+          <meta property="og:image" content={new URL("/preview/og.png", canonical).href} />
+        )}
+        {canonical && !social && home && <meta property="og:image:alt" content="Poe, a preview Bestie" />}
+        {canonical && (social || home) && <meta name="twitter:card" content="summary_large_image" />}
+        {home && (
+          <link
+            rel="preload"
+            href="/fonts/bricolage-grotesque-700-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin="anonymous"
+          />
+        )}
+        {preloadImage && (
+          <link rel="preload" as="image" href={preloadImage} type="image/webp" fetchpriority="high" />
+        )}
         <link rel="stylesheet" href="/site.css" />
+        {home && <script defer src="/motion.js" />}
         {analytics && (
           <script
             defer
@@ -75,7 +97,7 @@ export function Page({
           />
         )}
       </head>
-      <body>
+      <body class={home ? "home" : undefined}>
         <a class="skip button" href="#main">
           Skip to content
         </a>
@@ -93,9 +115,13 @@ export function Page({
                 </>
               ) : (
                 <>
+                  <a href="/#how-it-works">How it works</a>
                   <a href="/#characters">Meet the Besties</a>
-                  <a href="/purchases" aria-label="My Squad, purchases & downloads">
+                  <a class="pill" href="/purchases" aria-label="My Squad, purchases & downloads">
                     My Squad
+                  </a>
+                  <a class="button primary header-feedback" href="/feedback">
+                    Share feedback
                   </a>
                 </>
               )}
@@ -103,7 +129,7 @@ export function Page({
           </div>
         </header>
         {preview && <div class="preview-banner">Owner preview · This page is private.</div>}
-        <main id="main" tabindex={-1} class="wrap">
+        <main id="main" tabindex={-1} class={home ? "home-main" : "wrap"}>
           {children}
         </main>
         <footer class="site-footer">
@@ -121,6 +147,11 @@ export function Page({
               <a href="/help">Contact</a>
             </nav>
           </div>
+          <p class="wrap footer-note">
+            {env.SELLER_NAME && <>Original packs by {env.SELLER_NAME}. </>}Payments and delivery by Gumroad.
+            Open Bestie is unaffiliated with and unendorsed by the tool provider. Tool names identify
+            compatibility only.
+          </p>
         </footer>
       </body>
     </html>
@@ -198,127 +229,7 @@ function Proof({ character, featured = false }: { character: Character; featured
   );
 }
 
-export function Home({ env, catalog, offer }: { env: Env; catalog: Character[]; offer: Offer }) {
-  const feature = catalog[0];
-  return (
-    <>
-      <section class={feature ? "hero" : "hero empty-hero"} aria-labelledby="home-title">
-        <div class="hero-copy">
-          <h1 id="home-title">Meet your next main character.</h1>
-          {feature ? (
-            <>
-              <p class="lede">
-                See {feature.details.name} in two AI video shots. Get the character references and prompts
-                used to make them.
-              </p>
-              <div class="actions">
-                <a class="button primary" href={characterPath(feature.slug)}>
-                  Get to know {feature.details.name}
-                </a>
-                <a href="#characters">Meet the Besties</a>
-              </div>
-              <p class="price-line">{offerText(feature.price, offer)}</p>
-            </>
-          ) : (
-            <>
-              <p class="lede">
-                Open Bestie makes downloadable character packs for AI video creators. The first Besties are
-                being tested.
-              </p>
-              <div class="actions">
-                <a class="button primary" href="/feedback">
-                  Share feedback
-                </a>
-              </div>
-            </>
-          )}
-        </div>
-        {feature && <Proof character={feature} featured />}
-      </section>
-      <section id="characters" class="shelf section">
-        <h2>Meet the Besties</h2>
-        {catalog.length ? (
-          <div class="cards">
-            {catalog.map((c) => (
-              <a key={c.id} class="card" href={characterPath(c.slug)}>
-                <img
-                  src={mediaPath(c.details.shot1)}
-                  alt={c.details.shot1Alt ?? ""}
-                  width="640"
-                  height="360"
-                  loading="lazy"
-                />
-                <div class="card-body">
-                  <h3>{c.details.name}</h3>
-                  <p>{c.details.role}</p>
-                  <p class="small">Tested with Kling AI</p>
-                  <p>{offerText(c.price, offer)}</p>
-                  <span class="card-link">
-                    Get to know {c.details.name} <span aria-hidden="true">→</span>
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-        ) : (
-          <p>No Besties available yet.</p>
-        )}
-      </section>
-      <section class="section split" aria-labelledby="inside-title">
-        <div>
-          <h2 id="inside-title">Inside a pack</h2>
-          <p>
-            Each ZIP contains three separate PNG views, two copyable shot prompts, a quick-start guide and a
-            license.
-          </p>
-          <p>
-            Unzip the pack, upload the references where the guide specifies, then generate with one of the
-            supplied prompts. You supply your own eligible Kling AI account and generation credits.
-          </p>
-          <p>
-            The public proof footage is available to watch on the store. The download contains the reference
-            files and instructions.
-          </p>
-          {feature && (
-            <a href={`${characterPath(feature.slug)}#pack-contents`}>See exact files and workflow</a>
-          )}
-        </div>
-        {feature && (
-          <figure class="crop">
-            <img
-              src={mediaPath(feature.details.crop)}
-              alt={feature.details.cropAlt ?? ""}
-              width="640"
-              height="480"
-              loading="lazy"
-            />
-            <figcaption>Cropped preview of a supplied reference</figcaption>
-          </figure>
-        )}
-      </section>
-      <section class="section split" aria-labelledby="use-title">
-        <div>
-          <h2 id="use-title">Use, limits and support</h2>
-          <p>
-            The nonexclusive license permits commercial use of finished videos and restricts resale or
-            redistribution of source files. Generation results can vary. Use an eligible paid Kling AI plan.
-          </p>
-          <p>
-            Request a full refund within 14 calendar days of purchase.{" "}
-            <a href="/refunds">Read the refund policy</a> or <a href="/help">contact support</a>.
-          </p>
-        </div>
-        <div class="surface callout">
-          <Credit env={env} />
-          <div class="actions">
-            <a href="/license">Read the license</a>
-            <a href="#characters">Meet the Besties</a>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
+export { Home } from "./home";
 
 export function Detail({ env, character: c, offer }: { env: Env; character: Character; offer: Offer }) {
   const d = c.details;

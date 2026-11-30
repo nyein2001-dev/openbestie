@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img">
+  <title>Open Bestie</title>
+  <rect width="32" height="32" rx="8" fill="#0A0E17"/>
+  <path d="M8 20.5 16 7l8 13.5H8Z" fill="#F4E26B"/>
+  <path d="M7 18h18v4.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V18Z" fill="#6CF2D0"/>
+</svg>

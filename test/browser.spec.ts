@@ -134,7 +134,8 @@ test("empty storefront, public utility pages and access denial", async ({ page, 
   await capture(page, "owner", "anonymous-disallowed");
   expect((await page.goto("/missing-page"))?.status()).toBe(404);
   await capture(page, "public", "not-found");
-  expect((await page.goto("/fixture-storage-error"))?.status()).toBe(500);
+  expect((await page.goto("/fixture-storage-error"))?.status()).toBe(503);
+  await expect(page.getByText("Couldn't load Besties")).toBeVisible();
   await capture(page, "public", "server-error");
 });
 
@@ -233,12 +234,12 @@ test("published merchandising reflows, plays on demand and sends cleaned analyti
   await capture(page.locator(".hero"), "home", "hero-and-two-shots");
   await capture(page.locator("#characters"), "home", "all-characters");
   await capture(
-    page.locator("section").filter({ has: page.getByRole("heading", { name: "Inside a pack" }) }),
+    page.locator("section").filter({ has: page.getByRole("heading", { name: "Inside every pack" }) }),
     "home",
     "inside-a-pack",
   );
   await capture(
-    page.locator("section").filter({ has: page.getByRole("heading", { name: "Use, limits and support" }) }),
+    page.locator("section").filter({ has: page.getByRole("heading", { name: "Buy with confidence" }) }),
     "home",
     "license-risk-support",
   );
