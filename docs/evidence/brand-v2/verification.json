@@ -1,0 +1,390 @@
+{
+  "http": {
+    "/logo-40.png?v=2": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "c6ecd24ebc1400755bec1a371ac4eb6e1719d1597a034fba916d5c87bad3d5c5"
+    },
+    "/logo-80.png?v=2": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "bed83212f04a6ff756ec8387f675a493f8aa2940a35265258850c9236dffc948"
+    },
+    "/logo-120.png?v=2": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "5bd27dfc5af7f549342a0dbe9a6a60949d232f32027a3793acdd52a508906bef"
+    },
+    "/favicon.ico?v=2": {
+      "status": 200,
+      "type": "image/vnd.microsoft.icon",
+      "sha256": "fd2bb221c3c3a42c73e310f8993be4dc5f21e242179441f6d8ed27d6100a507e"
+    },
+    "/favicon-32.png?v=2": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "1dc3508316e2be58b049f1cf8d0d45ed36ded92e9bae2330922e6725bf5d351f"
+    },
+    "/apple-touch-icon.png?v=2": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "4149203934e922f593b7f593fd75236a06d280dd0bc57be6fc2983ca9b0833e6"
+    },
+    "/site.webmanifest?v=2": {
+      "status": 200,
+      "type": "application/manifest+json; charset=utf-8",
+      "sha256": "5fd1d6416c5d4464aac935075451f1804a6e7cdb34439be874109f7e0873db01"
+    },
+    "/icon-192.png?v=2": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "0a14975971931b67d8b23797018ea798da859f239d9d2c98859ac966363c006f"
+    },
+    "/icon-512.png?v=2": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "355a31a97587303bcc7e2d399465a0d9ce1249f576a4af76c9497010b23ded59"
+    },
+    "/icon-512-maskable.png?v=2": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "98e735b956314e4c729d2fb0f91272ef4c7581ebffe5913ba550881cb8d7cbc5"
+    },
+    "/site.css": {
+      "status": 200,
+      "type": "text/css; charset=utf-8",
+      "sha256": "4aa2a8b2a5361f1df077aa5168fca89a3528bec0e22345973327c3f31049ab6b"
+    },
+    "/preview/og.png": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "d02137931788a3a388f7660aeb93d8d6857fd24e076a23d7ce9cc7d3c62315bc"
+    }
+  },
+  "oldPaths": {
+    "/favicon.svg": 404,
+    "/brand/felvern-32.webp": 404
+  },
+  "icons": [
+    {
+      "rel": "icon",
+      "href": "/favicon.ico?v=2",
+      "sizes": "16x16 32x32 48x48"
+    },
+    {
+      "rel": "icon",
+      "href": "/favicon-32.png?v=2",
+      "sizes": "32x32"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "/apple-touch-icon.png?v=2",
+      "sizes": "180x180"
+    },
+    {
+      "rel": "manifest",
+      "href": "/site.webmanifest?v=2",
+      "sizes": null
+    }
+  ],
+  "manifest": {
+    "name": "FELVERN",
+    "short_name": "FELVERN",
+    "description": "Character packs for AI video",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0A0E17",
+    "theme_color": "#0A0E17",
+    "icons": [
+      {
+        "src": "/icon-192.png?v=2",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "/icon-512.png?v=2",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "/icon-512-maskable.png?v=2",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "maskable"
+      }
+    ]
+  },
+  "browser": [
+    {
+      "section": "header",
+      "zoom": 1,
+      "screenshot": "header-100.png",
+      "url": "http://127.0.0.1:8788/logo-40.png?v=2",
+      "alt": "",
+      "decoding": "async",
+      "dpr": 1,
+      "width": 40,
+      "height": 40,
+      "centerDifference": 0.0078125,
+      "background": "rgba(0, 0, 0, 0)",
+      "filter": "none",
+      "padding": "0px",
+      "border": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "flex": "0 0 auto",
+      "pseudo": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "screenshotSha256": "11798cfebfd88d9e69fc77bec95098c9826d587698d39e0b1cc8b26d040a7d41"
+    },
+    {
+      "section": "footer",
+      "zoom": 1,
+      "screenshot": "footer-100.png",
+      "url": "http://127.0.0.1:8788/logo-40.png?v=2",
+      "alt": "",
+      "decoding": "async",
+      "dpr": 1,
+      "width": 40,
+      "height": 40,
+      "centerDifference": 0.0078125,
+      "background": "rgba(0, 0, 0, 0)",
+      "filter": "none",
+      "padding": "0px",
+      "border": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "flex": "0 0 auto",
+      "pseudo": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "screenshotSha256": "3804ea992a012b243a0ca7e32c2449ea2f851ee3ddba9a2226375d5bfafa46e0"
+    },
+    {
+      "section": "header",
+      "zoom": 1.5,
+      "screenshot": "header-150.png",
+      "url": "http://127.0.0.1:8788/logo-80.png?v=2",
+      "alt": "",
+      "decoding": "async",
+      "dpr": 1.5,
+      "width": 40,
+      "height": 40,
+      "centerDifference": 0.005208015441894531,
+      "background": "rgba(0, 0, 0, 0)",
+      "filter": "none",
+      "padding": "0px",
+      "border": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "flex": "0 0 auto",
+      "pseudo": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "capture": {
+        "top": 0,
+        "bottom": 68.66667175292969,
+        "viewport": 512,
+        "rawWidth": 1366,
+        "rawHeight": 768,
+        "cropPx": [
+          0,
+          0,
+          1366,
+          104
+        ]
+      },
+      "screenshotSha256": "1eb9762d343f2cf075efb60e7aafd63efc96ec9c73829ef997cfee57a864dc46"
+    },
+    {
+      "section": "footer",
+      "zoom": 1.5,
+      "screenshot": "footer-150.png",
+      "url": "http://127.0.0.1:8788/logo-80.png?v=2",
+      "alt": "",
+      "decoding": "async",
+      "dpr": 1.5,
+      "width": 40,
+      "height": 40,
+      "centerDifference": 0.005228519439697266,
+      "background": "rgba(0, 0, 0, 0)",
+      "filter": "none",
+      "padding": "0px",
+      "border": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "flex": "0 0 auto",
+      "pseudo": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "capture": {
+        "top": 369.26043701171875,
+        "bottom": 512.3021087646484,
+        "viewport": 512,
+        "rawWidth": 1366,
+        "rawHeight": 768,
+        "cropPx": [
+          0,
+          553,
+          1366,
+          768
+        ]
+      },
+      "screenshotSha256": "938d09b9283f7766bfb3b5d61fe53521505d622ea64a6a1b076042ed79043a64"
+    }
+  ],
+  "tab": {
+    "url": "http://127.0.0.1:8788/",
+    "title": "FELVERN — Character packs for AI video",
+    "icon": "http://127.0.0.1:8788/favicon.ico?v=2"
+  },
+  "responsive": [
+    {
+      "path": "/",
+      "status": 200,
+      "viewport": 320,
+      "deviceScaleFactor": 3,
+      "overflow": 0,
+      "logos": [
+        {
+          "src": "/logo-120.png?v=2",
+          "width": 40,
+          "parentX": 12,
+          "parentRight": 141.765625
+        },
+        {
+          "src": "/logo-120.png?v=2",
+          "width": 40,
+          "parentX": 12,
+          "parentRight": 132.484375
+        }
+      ]
+    },
+    {
+      "path": "/purchases",
+      "status": 200,
+      "viewport": 320,
+      "deviceScaleFactor": 3,
+      "overflow": 0,
+      "logos": [
+        {
+          "src": "/logo-120.png?v=2",
+          "width": 40,
+          "parentX": 12,
+          "parentRight": 141.765625
+        },
+        {
+          "src": "/logo-120.png?v=2",
+          "width": 40,
+          "parentX": 12,
+          "parentRight": 132.484375
+        }
+      ]
+    },
+    {
+      "path": "/support",
+      "status": 404,
+      "viewport": 320,
+      "deviceScaleFactor": 3,
+      "overflow": 0,
+      "logos": [
+        {
+          "src": "/logo-120.png?v=2",
+          "width": 40,
+          "parentX": 12,
+          "parentRight": 141.765625
+        },
+        {
+          "src": "/logo-120.png?v=2",
+          "width": 40,
+          "parentX": 12,
+          "parentRight": 132.484375
+        }
+      ]
+    },
+    {
+      "path": "/license",
+      "status": 200,
+      "viewport": 320,
+      "deviceScaleFactor": 3,
+      "overflow": 0,
+      "logos": [
+        {
+          "src": "/logo-120.png?v=2",
+          "width": 40,
+          "parentX": 12,
+          "parentRight": 141.765625
+        },
+        {
+          "src": "/logo-120.png?v=2",
+          "width": 40,
+          "parentX": 12,
+          "parentRight": 132.484375
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "viewport": 320,
+      "deviceScaleFactor": 3,
+      "overflow": 0,
+      "logos": [
+        {
+          "src": "/logo-120.png?v=2",
+          "width": 40,
+          "parentX": 12,
+          "parentRight": 141.765625
+        },
+        {
+          "src": "/logo-120.png?v=2",
+          "width": 40,
+          "parentX": 12,
+          "parentRight": 132.484375
+        }
+      ]
+    },
+    {
+      "path": "/not-found-brand-check",
+      "status": 404,
+      "viewport": 320,
+      "deviceScaleFactor": 3,
+      "overflow": 0,
+      "logos": [
+        {
+          "src": "/logo-120.png?v=2",
+          "width": 40,
+          "parentX": 12,
+          "parentRight": 141.765625
+        },
+        {
+          "src": "/logo-120.png?v=2",
+          "width": 40,
+          "parentX": 12,
+          "parentRight": 132.484375
+        }
+      ]
+    },
+    {
+      "path": "/",
+      "viewport": 640,
+      "textSize": "200%",
+      "overflow": 0
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import {
 } from "./store";
 
 const brand = "FELVERN";
+const brandAssetVersion = "2";
 const refund =
   "Request a full refund within 14 calendar days of purchase for any reason. Reply to your receipt or contact FELVERN with your order email or receipt number. If files are missing, damaged or materially different from the listing, contact us for a working replacement or the remedy you are entitled to. Your statutory rights still apply.";
 const licenseEffective = "November 27, 2026";
@@ -22,11 +23,11 @@ function Wordmark({ owner = false }: { owner?: boolean }) {
     <a class="wordmark" href={owner ? "/admin" : "/"} aria-label="FELVERN home">
       <img
         class="brand-mark"
-        src="/brand/felvern-32.webp"
-        srcset="/brand/felvern-32.webp 1x, /brand/felvern-64.webp 2x"
-        width="30"
-        height="30"
-        alt="FELVERN"
+        src={`/logo-40.png?v=${brandAssetVersion}`}
+        srcset={`/logo-40.png?v=${brandAssetVersion} 1x, /logo-80.png?v=${brandAssetVersion} 2x, /logo-120.png?v=${brandAssetVersion} 3x`}
+        width="40"
+        height="40"
+        alt=""
         decoding="async"
       />
       <span class="brand-name" aria-hidden="true">
@@ -77,11 +78,10 @@ export function Page({
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <meta name="theme-color" content="#0A0E17" />
         <meta name="application-name" content={brand} />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="icon" href={`/favicon.ico?v=${brandAssetVersion}`} sizes="16x16 32x32 48x48" />
+        <link rel="icon" href={`/favicon-32.png?v=${brandAssetVersion}`} type="image/png" sizes="32x32" />
+        <link rel="apple-touch-icon" href={`/apple-touch-icon.png?v=${brandAssetVersion}`} sizes="180x180" />
+        <link rel="manifest" href={`/site.webmanifest?v=${brandAssetVersion}`} />
         <title>
           {title === brand ||
           title.startsWith(`${brand} `) ||

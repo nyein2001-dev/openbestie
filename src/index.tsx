@@ -75,7 +75,7 @@ const publicPages = [
   "/privacy",
 ];
 const publicFile =
-  /^\/(?:site\.css|analytics\.js|motion\.js|favicon\.(?:svg|ico)|favicon-32\.png|apple-touch-icon\.png|icon-192\.png|icon-512(?:-maskable)?\.png|site\.webmanifest|Geist\.woff2|Geist-OFL\.txt|fonts\/[a-z0-9.-]+|preview\/[a-z0-9.-]+|brand\/[a-z0-9.-]+)$/i;
+  /^\/(?:site\.css|analytics\.js|motion\.js|favicon\.ico|favicon-32\.png|logo-(?:40|80|120)\.png|apple-touch-icon\.png|icon-192\.png|icon-512(?:-maskable)?\.png|site\.webmanifest|Geist\.woff2|Geist-OFL\.txt|fonts\/[a-z0-9.-]+|preview\/[a-z0-9.-]+)$/i;
 const confirmationCookie = "ob-thanks";
 const reporterCookie = "ob-reporter";
 const optOutCookie = "ob-analytics-off";
@@ -785,12 +785,12 @@ export function createApp(keys = accessKeys) {
     const headers = new Headers(asset.headers);
     if (c.req.path.startsWith("/fonts/") || c.req.path.endsWith(".woff2")) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
-    } else if (c.req.path.startsWith("/preview/") || c.req.path.startsWith("/brand/")) {
+    } else if (c.req.path.startsWith("/preview/")) {
       headers.set("Cache-Control", "public, max-age=86400");
     } else if (
-      c.req.path === "/favicon.svg" ||
       c.req.path === "/favicon.ico" ||
       c.req.path === "/favicon-32.png" ||
+      c.req.path.startsWith("/logo-") ||
       c.req.path === "/apple-touch-icon.png" ||
       c.req.path.startsWith("/icon-") ||
       c.req.path === "/site.webmanifest"

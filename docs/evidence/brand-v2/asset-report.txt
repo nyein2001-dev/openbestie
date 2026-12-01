@@ -1,0 +1,20 @@
+Master: 4096×4096 RGBA PNG
+Alpha: 4,320,553 transparent, 7,965 partial, 12,448,698 opaque pixels
+Visible tile bounds (right/bottom exclusive): (232, 232, 3864, 3864)
+Artwork bounds including antialiasing and center halo: (858, 837, 3238, 3259)
+Largest centered opaque crop: (512, 512, 3584, 3584), 3072×3072
+Closest mark-to-crop edge: 325 px; edge feather: 215 px (7%)
+Apple framing: 73.01% mark width; 3260×3260 source canvas
+Maskable safe circle: conservative artwork plus Lanczos footprint reaches 200.90 of 204 px
+favicon-32.png: 32×32 RGBA
+logo-40.png: 40×40 RGBA
+logo-80.png: 80×80 RGBA
+logo-120.png: 120×120 RGBA
+icon-192.png: 192×192 RGBA
+icon-512.png: 512×512 RGBA
+apple-touch-icon.png: 180×180 RGB
+icon-512-maskable.png: 512×512 RGB
+favicon.ico: 16×16 RGBA
+favicon.ico: 32×32 RGBA
+favicon.ico: 48×48 RGBA
+Master SHA-256 before and after: 346cb54eeb2ffc053057761e1e80b5c8317749c72d33e2f55cd8a3958cc607d1

@@ -212,20 +212,14 @@ nav a,
   border-radius: 0.35rem;
 }
 .brand-mark {
-  width: 30px;
-  height: 30px;
-  flex: 0 0 auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--mint) 42%, transparent));
+  width: 40px;
+  height: 40px;
+  flex: none;
+  background: transparent;
 }
 .brand-name {
   color: #f3f6fb;
   line-height: 1;
-}
-.site-footer .brand-mark {
-  width: 24px;
-  height: 24px;
 }
 .site-footer .wordmark {
   font-size: 0.95rem;
@@ -2191,11 +2185,6 @@ button:focus > .tip,
   .header-inner .wordmark {
     font-size: 0.92rem;
     gap: 0.4rem;
-  }
-  .home .header-inner .brand-mark,
-  .header-inner .brand-mark {
-    width: 28px;
-    height: 28px;
   }
   .home .header-inner .pill,
   .header-inner .pill {

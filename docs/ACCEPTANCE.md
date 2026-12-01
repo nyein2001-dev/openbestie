@@ -4,6 +4,16 @@ The browser evidence uses fictional pack assets and a **local test identity**. T
 
 Local verification passed 75 Worker tests, 7 Chromium scenarios, and 10 smoke checks. The previous release verified D1 export and restore. All 42 screenshot hashes are distinct. In three uncached, throttled mobile fixture loads, median LCP was 820 ms, maximum CLS was 0.00029 and maximum transfer was 80844 bytes. The median first interaction was 64 ms, with samples from 56 to 64 ms. Production INP needs field data.
 
+## FELVERN logo v2
+
+| Check | Evidence | Status |
+|---|---|---|
+| Master hash, export dimensions and channels, ICO frames, and maskable safe circle | [Generator output](evidence/brand-v2/asset-report.txt) | PASS |
+| Shared wordmark uses the original rounded tile at 40 CSS px with no added background or halo | [100% header](evidence/brand-v2/header-100.png), [100% footer](evidence/brand-v2/footer-100.png), [150% header](evidence/brand-v2/header-150.png), [150% footer](evidence/brand-v2/footer-150.png) | PASS |
+| Versioned asset paths and manifest | Local responses match the public files byte for byte. `rg` found no retired paths in active source or configuration. Historical captures retain their original URLs. [HTTP and DOM checks](evidence/brand-v2/verification.json) | PASS |
+| Browser tab favicon | Fresh Chromium selected `/favicon.ico?v=2`. Windows Computer Use could not verify the InPrivate window URL and stopped before capturing native browser chrome. [Browser result](evidence/brand-v2/verification.json) | SCREENSHOT NOT VERIFIED |
+| Local bundle and code checks | Wrangler dry-run bundle, TypeScript, Biome on changed frontend files, and 75 Worker tests passed. `npm run build` still requires `scripts/ops.mjs`, which was already missing from the working tree. | DRY RUN PASS |
+
 ## Casting Studio home
 
 - Chromium scrolled through the storefront at 1440×900, 1024×900, 768×900, 430×932, 390×844 and 360×800. Every section stayed visible, horizontal overflow was zero and home videos had no native controls. The 430 px page measured 4,402 px tall. At 360–430 px, the header measured 57 px and kept all three links visible. [Full-page desktop](evidence/casting-studio/home-1440.jpg) · [1024 px](evidence/casting-studio/home-1024.jpg) · [768 px](evidence/casting-studio/home-768.jpg) · [430 px](evidence/casting-studio/home-430.jpg) · [390 px](evidence/casting-studio/home-390.jpg) · [360 px](evidence/casting-studio/home-360.jpg) · [430 px before scrolling](evidence/casting-studio/430-unscrolled.jpg)
