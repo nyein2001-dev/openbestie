@@ -1,6 +1,6 @@
-# Open Bestie
+# FELVERN
 
-Open Bestie sells original, nonhuman character reference packs for AI video creators. The Cloudflare Worker renders the storefront and owner panel. D1 stores catalog and feedback records. The Worker serves approved preview media from private R2. Gumroad handles payment, delivery, receipts and refunds.
+FELVERN sells original, nonhuman character reference packs for AI video creators. The Cloudflare Worker renders the storefront and owner panel. D1 stores catalog and feedback records. The Worker serves approved preview media from private R2. Gumroad handles payment, delivery, receipts and refunds.
 
 ## Local setup
 

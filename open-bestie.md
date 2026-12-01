@@ -1,10 +1,10 @@
-# Open Bestie
+# FELVERN
 
 > **Ready-to-use characters for your AI videos. Find a character. Make it yours. Bring it to life.**
 
 ## Project Overview
 
-**Open Bestie** is a marketplace for ready-to-use digital characters
+**FELVERN** is a marketplace for ready-to-use digital characters
 designed for AI video creators. It helps creators discover, acquire, and
 use distinctive characters in AI video generation tools such as Kling,
 Google Flow, Seedance, and other compatible platforms.
@@ -24,9 +24,9 @@ character to life through AI-generated video.
 Provide a curated marketplace of high-quality, production-ready digital
 characters that creators can use across AI video-generation workflows.
 
-## What Open Bestie Offers
+## What FELVERN Offers
 
-OpenBestie focuses on ready-to-use character assets, including:
+FELVERN focuses on ready-to-use character assets, including:
 
 -   **Animal Characters** --- expressive animals and mascot-style
     characters.
@@ -67,14 +67,14 @@ any platform integration or endorsement before mentioning it.
 
 ## Core Value Proposition
 
-Open Bestie gives creators a head start on character design. They can
+FELVERN gives creators a head start on character design. They can
 see how a character looks and moves before purchasing, then use the
 reference sheet and tested prompts to help preserve its visual identity
 across scenes.
 
 ## Brand Positioning
 
-Open Bestie should feel:
+FELVERN should feel:
 
 -   **Friendly and approachable** --- a welcoming place to discover
     creative characters.
@@ -85,9 +85,7 @@ Open Bestie should feel:
 -   **Trustworthy and practical** --- clear about asset contents, usage
     rights, and compatibility.
 
-The name **Open Bestie** suggests a place to meet a new character for
-your next project. The site should keep that friendly tone while making
-it clear that buyers get downloadable character assets under a license.
+The brand **FELVERN** is the storefront name. Product language still centers on Besties — a place to meet a new character for your next project — while making it clear that buyers get downloadable character assets under a license.
 
 ### Proposed Collections
 
@@ -105,7 +103,7 @@ by the role or mood they bring to a story.
 Use a friendly, playful, Gen Z voice in discovery and character pages.
 Keep prices, checkout, license terms, and download actions explicit.
 
-| Conventional marketplace term | Open Bestie language |
+| Conventional marketplace term | Storefront language |
 | --- | --- |
 | Shop / Browse characters | **Meet the Besties** |
 | Character listing | **Bestie** |
@@ -148,7 +146,7 @@ they need a distinctive character for their next AI video.
 
 ------------------------------------------------------------------------
 
-**Brand:** Open Bestie\
+**Brand:** FELVERN\
 **Category:** Ready-to-use digital character marketplace\
 **Primary audience:** AI video creators and creative teams\
 **Proposed tagline:** *Meet your next main character.*

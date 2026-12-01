@@ -117,7 +117,7 @@ export function securityHeaders(
   const vendor = opts.analytics ? " https://plausible.io" : "";
   h.set(
     "Content-Security-Policy",
-    `default-src 'none'; script-src 'self'${vendor}; connect-src 'self'${vendor}; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'`,
+    `default-src 'none'; script-src 'self'${vendor}; connect-src 'self'${vendor}; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'`,
   );
   h.set("X-Content-Type-Options", "nosniff");
   h.set("X-Frame-Options", "DENY");

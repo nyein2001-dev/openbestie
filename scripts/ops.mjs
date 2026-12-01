@@ -304,7 +304,7 @@ if (command === "build") {
     case "rollback":
       if (stage === "local" || !uuid.test(arg ?? ""))
         fail("Supply an explicit deployed Worker version UUID.");
-      run(["rollback", arg, "--message", "Open Bestie rollback"], config);
+      run(["rollback", arg, "--message", "FELVERN rollback"], config);
       await smoke(origin(process.env[preview ? "PREVIEW_URL" : "PUBLIC_URL"]), stage);
       break;
     default:

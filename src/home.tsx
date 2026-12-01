@@ -499,8 +499,8 @@ export function Home({
           ) : (
             <>
               <p class="lede">
-                Open Bestie makes downloadable character packs for AI video creators. The first Besties are
-                being tested.
+                FELVERN makes downloadable character packs for AI video creators. The first Besties are being
+                tested.
               </p>
               <div class="actions">
                 <a class="button primary" href="/feedback">

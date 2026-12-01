@@ -1,11 +1,11 @@
 ## Decisions made
 
-- **Assumption.** Launch Open Bestie on Dec 10 as a single-seller digital character shop for independent creators casting recurring shorts.
+- **Assumption.** Launch FELVERN on Dec 10 as a single-seller digital character shop for independent creators casting recurring shorts.
 - **Assumption.** Introduce each original nonhuman character as a **Bestie**. Sell the downloadable character pack under a nonexclusive license. Show the Bestie in two shots from the tested Kling workflow alongside the inputs, price and rights.
 - **Estimate.** Target 500 measured visitors, ten retained paying customers and $190 gross by Dec 30. Close the calendar-month accounts on Dec 31. Record Thai bank settlement separately.
 - **Assumption.** Authorize at most $69 in startup and December operating spend, before per-order deductions. Increase investment only when actual paid decisions support it.
 
-# Open Bestie | Business plan
+# FELVERN | Business plan
 
 ### One-page lean canvas · November 26, 2026
 

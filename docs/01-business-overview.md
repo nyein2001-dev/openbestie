@@ -5,7 +5,7 @@
 - **Assumption — business.** One Thailand-based individual creates the files offline and runs the shop. Sell individual ZIPs directly through Gumroad at $19 for the first ten packs collectively, then $29.
 - **Estimate — December goal.** Reach 500 measured visitors, ten distinct paying customers and at least $190 in gross product sales. Aim to earn the first sale in the build-week pilot. Close the target by December 30, Bangkok time, and reconcile on December 31.
 
-# Open Bestie | Business overview
+# FELVERN | Business overview
 
 **Assumption — value proposition.** “Meet your next Bestie. See your character in two scenes, then download the references and prompts used to make them.” A Bestie is a ready-to-use digital character for AI video. A buyer can inspect identity, silhouette and markings before risking a paid generation. The seller promises the specified inputs and shows one observed result. The buyer supplies a compatible tool account and generation credits.
 

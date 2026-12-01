@@ -1,4 +1,4 @@
-# Open Bestie acceptance
+# FELVERN acceptance
 
 The browser evidence uses fictional pack assets and a **local test identity**. The normal local and preview Workers deny owner access. Provider handoffs and analytics observed in Playwright use intercepted requests. The Wrangler dry-run bundle excludes the fixture entry point and signing material, and migrations leave the catalog empty.
 
