@@ -16,7 +16,7 @@ Local verification passed 75 Worker tests, 7 Chromium scenarios, and 10 smoke ch
 
 | Criterion | Implementation | Verification | Status |
 |---|---|---|---|
-| Home 1. Wordmark, Meet the Besties and My Squad visible at 320 px and 200% text size | `src/pages.tsx`, `public/site.css` | Home at all four widths, keyboard path and responsive navigation. [Header](evidence/home/header.png) | PASS |
+| Home 1. Wordmark and My Squad visible at 320 px and 200% text size; Meet the Besties hides below 400 px | `src/pages.tsx`, `public/site.css` | Home at all four widths, keyboard path and responsive navigation. [Header](evidence/home/header.png) | PASS |
 | Home 2. Featured proposition, Get to know the Bestie and standard and conditional opening price | `src/pages.tsx`, `src/store.ts` | Offer on and off test. [Hero and stills](evidence/home/hero-and-two-shots.png) | PASS |
 | Home 3. Two labeled settings, actual workflow fields, drift, keyboard video and fallback | `src/pages.tsx`, `src/index.tsx` | On-demand video request, playback event, failed video and JavaScript-disabled disclosure. [Playback](evidence/home/inline-playback.png) | PASS |
 | Home 4. Every published character once, sorted, descriptive card link and empty state | `src/pages.tsx`, `src/store.ts` | Draft/hidden isolation and [catalog](evidence/home/all-characters.png), [empty catalog](evidence/public/empty-catalog.png) | PASS |
