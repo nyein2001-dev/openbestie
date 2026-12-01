@@ -482,8 +482,8 @@ export function Settings({
           <a href="https://gumroad.com/products">Products</a>
         </nav>
         <p>
-          Stop sales on both Open Bestie and Gumroad for a takedown. Change a listing price only while the
-          listing is hidden, and compare the new price at checkout before publishing.
+          Stop sales on both FELVERN and Gumroad for a takedown. Change a listing price only while the listing
+          is hidden, and compare the new price at checkout before publishing.
         </p>
       </section>
     </Admin>

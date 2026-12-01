@@ -209,7 +209,9 @@ test("published merchandising reflows, plays on demand and sends cleaned analyti
     await assertReflow(page);
     await expect(page.getByRole("link", { name: `Get to know ${fixtureName}`, exact: true })).toBeVisible();
     const nav = page.getByRole("navigation", { name: "Primary navigation" });
-    await expect(nav.getByRole("link", { name: "Meet the Besties" })).toBeVisible();
+    const besties = nav.getByRole("link", { name: "Meet the Besties" });
+    if (viewport.width < 400) await expect(besties).toBeHidden();
+    else await expect(besties).toBeVisible();
     await expect(nav.getByRole("link", { name: /^My Squad/ })).toBeVisible();
     await capture(page, "home", `home-${viewport.width}`);
     await axe(page);

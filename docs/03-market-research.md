@@ -20,7 +20,7 @@ All external links in this file were accessed **November 26, 2026**.
 
 ### The tools are both distribution context and competition
 
-| Tool | Fact from the provider | Assumption for Open Bestie |
+| Tool | Fact from the provider | Assumption for FELVERN |
 |---|---|---|
 | Kling | Its Element Library documents creating a multi-image subject from up to four views, including AI-generated views from a main image. Its November 2026 overview demonstrates Omni Reference in Kling 4.0. [Element Library guide](https://kling.ai/quickstart/klingai-element-library-3-user-guide) · [November creator examples](https://kling.ai/blog/kling4-practice-creators-show-set-it-apart) | Start here on the founder’s paid Standard account. Record exact model, mode, date, inputs and two outputs for each SKU. Guide limits for an older mode cannot establish limits for a newer one. Verify the actual mode on the account before publication. |
 | Google Flow | Its help center documents uploading ingredients, reusing named references and inserting saved characters into prompts. Feature availability varies by mode and region. [Flow video guide](https://support.google.com/flow/answer/16353334?co=GENIE.Platform%3DDesktop&hl=en) · [Model support](https://support.google.com/flow/answer/16352836?hl=en) | Strong DIY alternative for an owner with their own character. A buyer who asks about Flow gets an honest “untested” and a question about their exact model. |

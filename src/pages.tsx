@@ -10,12 +10,31 @@ import {
   offerText,
 } from "./store";
 
-const brand = "Open Bestie";
+const brand = "FELVERN";
 const refund =
-  "Request a full refund within 14 calendar days of purchase for any reason. Reply to your receipt or contact Open Bestie with your order email or receipt number. If files are missing, damaged or materially different from the listing, contact us for a working replacement or the remedy you are entitled to. Your statutory rights still apply.";
+  "Request a full refund within 14 calendar days of purchase for any reason. Reply to your receipt or contact FELVERN with your order email or receipt number. If files are missing, damaged or materially different from the listing, contact us for a working replacement or the remedy you are entitled to. Your statutory rights still apply.";
 const licenseEffective = "November 27, 2026";
 export const characterPath = (slug: string) => `/characters/${slug}`;
 const mediaPath = (key?: string) => `/media/${key}`;
+
+function Wordmark({ owner = false }: { owner?: boolean }) {
+  return (
+    <a class="wordmark" href={owner ? "/admin" : "/"} aria-label="FELVERN home">
+      <img
+        class="brand-mark"
+        src="/brand/felvern-32.webp"
+        srcset="/brand/felvern-32.webp 1x, /brand/felvern-64.webp 2x"
+        width="30"
+        height="30"
+        alt="FELVERN"
+        decoding="async"
+      />
+      <span class="brand-name" aria-hidden="true">
+        FELVERN
+      </span>
+    </a>
+  );
+}
 
 interface PageOptions {
   env: Env;
@@ -57,11 +76,25 @@ export function Page({
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <meta name="theme-color" content="#0A0E17" />
+        <meta name="application-name" content={brand} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <title>{title === brand ? title : `${title} · ${brand}`}</title>
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <title>
+          {title === brand ||
+          title.startsWith(`${brand} `) ||
+          title.startsWith(`${brand}—`) ||
+          title.startsWith(`${brand} —`)
+            ? title
+            : `${title} · ${brand}`}
+        </title>
         {description && <meta name="description" content={description} />}
         {(privatePage || env.STAGE !== "production") && <meta name="robots" content="noindex, nofollow" />}
         {canonical && <link rel="canonical" href={canonical} />}
+        {canonical && <meta property="og:site_name" content={brand} />}
+        {canonical && <meta property="og:type" content="website" />}
         {canonical && <meta property="og:url" content={canonical} />}
         {canonical && <meta property="og:title" content={title} />}
         {canonical && description && <meta property="og:description" content={description} />}
@@ -72,8 +105,20 @@ export function Page({
         {canonical && !social && home && (
           <meta property="og:image" content={new URL("/preview/og.png", canonical).href} />
         )}
-        {canonical && !social && home && <meta property="og:image:alt" content="Poe, a preview Bestie" />}
+        {canonical && !social && home && (
+          <meta property="og:image:alt" content="FELVERN — Character packs for AI video" />
+        )}
         {canonical && (social || home) && <meta name="twitter:card" content="summary_large_image" />}
+        {canonical && (social || home) && <meta name="twitter:title" content={title} />}
+        {canonical && description && (social || home) && (
+          <meta name="twitter:description" content={description} />
+        )}
+        {canonical && !social && home && (
+          <meta name="twitter:image" content={new URL("/preview/og.png", canonical).href} />
+        )}
+        {canonical && social && (
+          <meta name="twitter:image" content={new URL(mediaPath(social), canonical).href} />
+        )}
         {home && (
           <link
             rel="preload"
@@ -88,6 +133,20 @@ export function Page({
         )}
         <link rel="stylesheet" href="/site.css" />
         {home && <script defer src="/motion.js" />}
+        {home && canonical && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: brand,
+                url: canonical,
+                description: description ?? "Character packs for AI video creators.",
+              }),
+            }}
+          />
+        )}
         {analytics && (
           <script
             defer
@@ -103,9 +162,7 @@ export function Page({
         </a>
         <header class="site-header">
           <div class="wrap header-inner">
-            <a class="wordmark" href={owner ? "/admin" : "/"}>
-              Open <span>Bestie</span>
-            </a>
+            <Wordmark owner={owner} />
             <nav aria-label={owner ? "Owner navigation" : "Primary navigation"}>
               {owner ? (
                 <>
@@ -116,7 +173,9 @@ export function Page({
               ) : (
                 <>
                   <a href="/#how-it-works">How it works</a>
-                  <a href="/#characters">Meet the Besties</a>
+                  <a class="nav-besties" href="/#characters">
+                    Meet the Besties
+                  </a>
                   <a class="pill" href="/purchases" aria-label="My Squad, purchases & downloads">
                     My Squad
                   </a>
@@ -134,9 +193,7 @@ export function Page({
         </main>
         <footer class="site-footer">
           <div class="wrap footer-inner">
-            <a class="wordmark" href="/">
-              Open <span>Bestie</span>
-            </a>
+            <Wordmark />
             <nav aria-label="Footer">
               <a href="/purchases" aria-label="My Squad, purchases & downloads">
                 My Squad
@@ -149,7 +206,7 @@ export function Page({
           </div>
           <p class="wrap footer-note">
             {env.SELLER_NAME && <>Original packs by {env.SELLER_NAME}. </>}Payments and delivery by Gumroad.
-            Open Bestie is unaffiliated with and unendorsed by the tool provider. Tool names identify
+            FELVERN is unaffiliated with and unendorsed by the tool provider. Tool names identify
             compatibility only.
           </p>
         </footer>
@@ -169,9 +226,9 @@ export function Support({ env }: { env: Env }) {
 function Credit({ env }: { env: Env }) {
   return (
     <p>
-      {env.SELLER_NAME && <>Original packs by {env.SELLER_NAME}. </>}Gumroad processes payments and delivers
-      the files. Tool names identify compatibility only. Open Bestie is unaffiliated with and unendorsed by
-      the tool provider.
+      {env.SELLER_NAME && <>Original packs by {env.SELLER_NAME}. </>} Gumroad processes payments and delivers
+      the files. Tool names identify compatibility only. FELVERN is unaffiliated with and unendorsed by the
+      tool provider.
     </p>
   );
 }
@@ -355,7 +412,7 @@ export function Purchases() {
     <TextPage title="My Squad">
       <p class="lede">Purchases &amp; downloads</p>
       <h2>Download character pack</h2>
-      <p>Use your Gumroad receipt to get your files. No Open Bestie account is needed.</p>
+      <p>Use your Gumroad receipt to get your files. No FELVERN account is needed.</p>
       <ol>
         <li>Find the Gumroad receipt in the inbox you used at checkout.</li>
         <li>
@@ -480,12 +537,12 @@ export function Privacy({ env }: { env: Env }) {
     <TextPage title="Privacy">
       {env.SELLER_NAME ? (
         <p>
-          {env.SELLER_NAME}, the individual behind Open Bestie in Thailand, controls the storefront's data.
+          {env.SELLER_NAME}, the individual behind FELVERN in Thailand, controls the storefront's data.
           Contact <Support env={env} /> for privacy requests.
         </p>
       ) : (
         <p>
-          For privacy requests, contact Open Bestie through <a href="/help">support</a>.
+          For privacy requests, contact FELVERN through <a href="/help">support</a>.
         </p>
       )}
       <h2>What we collect and why</h2>

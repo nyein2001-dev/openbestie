@@ -1,4 +1,4 @@
-# Open Bestie project rules
+# FELVERN project rules
 
 - Keep the original thirteen product documents intact. Resolve conflicts using the precedence in the build brief and keep project decisions in `DECISIONS.md`.
 - Keep commerce native to Gumroad. The storefront can link to checkout and receipt recovery. Payment data and pack files stay with Gumroad.

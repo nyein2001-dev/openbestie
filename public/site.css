@@ -197,14 +197,39 @@ nav a,
 }
 .wordmark {
   color: var(--text);
-  font-size: 1.2rem;
-  font-weight: 770;
+  font-family: "Bricolage Grotesque", Geist, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
   text-decoration: none;
-  letter-spacing: -0.06em;
-  gap: 0.24em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  gap: 0.55rem;
+  align-items: center;
 }
-.wordmark span {
-  color: var(--mint);
+.wordmark:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+  border-radius: 0.35rem;
+}
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--mint) 42%, transparent));
+}
+.brand-name {
+  color: #f3f6fb;
+  line-height: 1;
+}
+.site-footer .brand-mark {
+  width: 24px;
+  height: 24px;
+}
+.site-footer .wordmark {
+  font-size: 0.95rem;
+  gap: 0.45rem;
 }
 nav a {
   color: var(--text);
@@ -2148,22 +2173,38 @@ button:focus > .tip,
   }
 }
 @media (min-width: 360px) and (max-width: 430px) {
-  .home .header-inner {
+  .home .header-inner,
+  .header-inner {
     width: calc(100% - 24px);
     min-height: 56px;
+    max-height: 64px;
     flex-wrap: nowrap;
     gap: 6px;
   }
-  .home .header-inner nav {
+  .home .header-inner nav,
+  .header-inner nav {
     flex-wrap: nowrap;
-    gap: 9px;
+    gap: 8px;
     font-size: clamp(11px, 3.1vw, 13px);
   }
-  .home .header-inner .wordmark {
-    font-size: 1rem;
+  .home .header-inner .wordmark,
+  .header-inner .wordmark {
+    font-size: 0.92rem;
+    gap: 0.4rem;
   }
-  .home .header-inner .pill {
+  .home .header-inner .brand-mark,
+  .header-inner .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .home .header-inner .pill,
+  .header-inner .pill {
     padding-inline: 7px;
+  }
+}
+@media (max-width: 399px) {
+  .nav-besties {
+    display: none;
   }
 }
 @media (max-width: 430px) {

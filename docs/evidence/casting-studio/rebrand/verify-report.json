@@ -1,0 +1,339 @@
+{
+  "base": "http://127.0.0.1:8787",
+  "brand": {
+    "title": "FELVERN — Character packs for AI video",
+    "description": "Downloadable character packs for AI video creators. References, prompts, a quick-start and a license.",
+    "ogTitle": "FELVERN — Character packs for AI video",
+    "ogImage": "http://127.0.0.1:8787/preview/og.png",
+    "ogSite": "FELVERN",
+    "manifest": "/site.webmanifest",
+    "apple": "/apple-touch-icon.png",
+    "favicon": "/favicon.svg",
+    "wordmark": "FELVERN home",
+    "markAlt": "FELVERN",
+    "heroCopy": "FELVERN makes downloadable character packs for AI video creators. The first Besties are being tested.",
+    "footer": "Payments and delivery by Gumroad. FELVERN is unaffiliated with and unendorsed by the tool provider. Tool names identify compatibility only.",
+    "openBestieCount": 0,
+    "assets": {
+      "favicon": 200,
+      "apple": 200,
+      "og": 200,
+      "ogBytes": 143267,
+      "manifest": 200,
+      "manifestJson": {
+        "name": "FELVERN",
+        "short_name": "FELVERN",
+        "description": "Character packs for AI video",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#0A0E17",
+        "theme_color": "#0A0E17",
+        "icons": [
+          {
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+          },
+          {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+          },
+          {
+            "src": "/icon-512-maskable.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      },
+      "mark": 200
+    }
+  },
+  "defects": {
+    "blankMobile": true,
+    "headerFit": true,
+    "previewChip": true,
+    "noNativeControls": true,
+    "packRibbon": "185px 185px",
+    "ghosts": 3,
+    "packSection": "Inside every pack\n\n3 VIEWS · 2 PROMPTS · QUICK-START · LICENSE\n\nFront\nSide\nBack\n2 prompts\nGuide\nLicense\n\nUnzip, upload the references, and generate.",
+    "storyZones": 8,
+    "proofHeadingOverlap": false,
+    "resultsVary": true,
+    "trustDetails": 5,
+    "closeCta": "Share feedback",
+    "heroPlaying": true,
+    "alphaCorners": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "reducedMotionStory": true,
+    "noJsTitle": "FELVERN — Character packs for AI video",
+    "noJsStory": true,
+    "noJsBrand": "FELVERN"
+  },
+  "widths": {
+    "1440x900": {
+      "scrollHeight": 4148,
+      "hidden": [],
+      "overflow": false,
+      "videos": [
+        {
+          "controls": false,
+          "muted": true,
+          "loop": true,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        }
+      ],
+      "headerH": 69,
+      "navBesties": "flex",
+      "ribbon": "291px 291px 291px 291px",
+      "ghosts": 3,
+      "trust": "230.391px 230.406px 230.391px 230.406px 230.391px",
+      "brandVisible": true
+    },
+    "1024x900": {
+      "scrollHeight": 3777,
+      "hidden": [],
+      "overflow": false,
+      "videos": [
+        {
+          "controls": false,
+          "muted": true,
+          "loop": true,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        }
+      ],
+      "headerH": 69,
+      "navBesties": "flex",
+      "ribbon": "235px 235px 235px 235px",
+      "ghosts": 3,
+      "trust": "185.594px 185.594px 185.609px 185.594px 185.609px",
+      "brandVisible": true
+    },
+    "768x900": {
+      "scrollHeight": 4129,
+      "hidden": [],
+      "overflow": false,
+      "videos": [
+        {
+          "controls": false,
+          "muted": true,
+          "loop": true,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        }
+      ],
+      "headerH": 69,
+      "navBesties": "flex",
+      "ribbon": "171px 171px 171px 171px",
+      "ghosts": 3,
+      "trust": "134.391px 134.406px 134.391px 134.406px 134.391px",
+      "brandVisible": true
+    },
+    "430x932": {
+      "scrollHeight": 4402,
+      "hidden": [],
+      "overflow": false,
+      "videos": [
+        {
+          "controls": false,
+          "muted": true,
+          "loop": true,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        }
+      ],
+      "headerH": 57,
+      "navBesties": "flex",
+      "ribbon": "185px 185px",
+      "ghosts": 3,
+      "trust": "185px 185px",
+      "brandVisible": true
+    },
+    "390x844": {
+      "scrollHeight": 4347,
+      "hidden": [],
+      "overflow": false,
+      "videos": [
+        {
+          "controls": false,
+          "muted": true,
+          "loop": true,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        }
+      ],
+      "headerH": 57,
+      "navBesties": "none",
+      "ribbon": "177px 177px",
+      "ghosts": 3,
+      "trust": "177px 177px",
+      "brandVisible": true
+    },
+    "360x800": {
+      "scrollHeight": 4344,
+      "hidden": [],
+      "overflow": false,
+      "videos": [
+        {
+          "controls": false,
+          "muted": true,
+          "loop": true,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        },
+        {
+          "controls": false,
+          "muted": true,
+          "loop": false,
+          "playsinline": true
+        }
+      ],
+      "headerH": 57,
+      "navBesties": "none",
+      "ribbon": "162px 162px",
+      "ghosts": 3,
+      "trust": "162px 162px",
+      "brandVisible": true
+    }
+  },
+  "budgets": {}
+}

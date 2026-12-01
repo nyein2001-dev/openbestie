@@ -1,4 +1,4 @@
-# Open Bestie launch runbook
+# FELVERN launch runbook
 
 ## Store and contact
 
@@ -41,4 +41,4 @@ Append these tags to the real public character URL from the matching placement. 
 | Existing creator communities | `?utm_source=creator_community&utm_medium=community&utm_campaign=launch` |
 | Owned demonstrations | `?utm_source=owned_demo&utm_medium=organic_video&utm_campaign=launch` |
 
-Reconcile provider figures privately in Bangkok time using [the weekly template](weekly-tally.csv). Follow up personally only with affirmative permission. Open Bestie sends no automated email.
+Reconcile provider figures privately in Bangkok time using [the weekly template](weekly-tally.csv). Follow up personally only with affirmative permission. FELVERN sends no automated email.

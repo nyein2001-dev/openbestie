@@ -1,5 +1,6 @@
 # Decisions
 
+- The public brand is FELVERN (all caps). Product language still uses Besties, Meet the Besties, My Squad and related casting vocabulary. The header and footer show the FELVERN mark beside a live-text wordmark. Repository, package, Worker, environment and storage identifiers stay `openbestie` so production wiring does not break.
 - The owner restored the public Bestie vocabulary on November 29, 2026. The storefront uses Meet the Besties, Get to know and My Squad. “Add [name] to your squad” introduces the paid digital pack. The owner can choose Adopt for a pet or mascot, and Unlock character pack is the default for existing and new listings. Both actions use native Gumroad checkout. My Squad provides receipt recovery and download instructions.
 
 - The catalog begins empty in every normal environment. All synthetic pictures, video and local identity live in test fixtures and evidence. The home page adjusts to a real empty catalog and gives visitors a feedback route.

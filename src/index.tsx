@@ -75,7 +75,7 @@ const publicPages = [
   "/privacy",
 ];
 const publicFile =
-  /^\/(?:site\.css|analytics\.js|motion\.js|favicon\.svg|Geist\.woff2|Geist-OFL\.txt|fonts\/[a-z0-9.-]+|preview\/[a-z0-9.-]+)$/i;
+  /^\/(?:site\.css|analytics\.js|motion\.js|favicon\.(?:svg|ico)|favicon-32\.png|apple-touch-icon\.png|icon-192\.png|icon-512(?:-maskable)?\.png|site\.webmanifest|Geist\.woff2|Geist-OFL\.txt|fonts\/[a-z0-9.-]+|preview\/[a-z0-9.-]+|brand\/[a-z0-9.-]+)$/i;
 const confirmationCookie = "ob-thanks";
 const reporterCookie = "ob-reporter";
 const optOutCookie = "ob-analytics-off";
@@ -323,7 +323,7 @@ export function createApp(keys = accessKeys) {
       return render(
         c,
         {
-          title: "Open Bestie",
+          title: "FELVERN — Character packs for AI video",
           path: "/",
           description,
           home: true,
@@ -336,7 +336,7 @@ export function createApp(keys = accessKeys) {
     } catch {
       return render(
         c,
-        { title: "Open Bestie", path: "/", description, home: true },
+        { title: "FELVERN — Character packs for AI video", path: "/", description, home: true },
         <Home catalog={[]} offer={defaultOffer} catalogError />,
         503,
       );
@@ -785,8 +785,20 @@ export function createApp(keys = accessKeys) {
     const headers = new Headers(asset.headers);
     if (c.req.path.startsWith("/fonts/") || c.req.path.endsWith(".woff2")) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
-    } else if (c.req.path.startsWith("/preview/")) {
+    } else if (c.req.path.startsWith("/preview/") || c.req.path.startsWith("/brand/")) {
       headers.set("Cache-Control", "public, max-age=86400");
+    } else if (
+      c.req.path === "/favicon.svg" ||
+      c.req.path === "/favicon.ico" ||
+      c.req.path === "/favicon-32.png" ||
+      c.req.path === "/apple-touch-icon.png" ||
+      c.req.path.startsWith("/icon-") ||
+      c.req.path === "/site.webmanifest"
+    ) {
+      headers.set("Cache-Control", "public, max-age=86400");
+    }
+    if (c.req.path === "/site.webmanifest") {
+      headers.set("Content-Type", "application/manifest+json; charset=utf-8");
     }
     return new Response(asset.body, { status: asset.status, headers });
   });

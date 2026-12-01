@@ -1,4 +1,4 @@
-name: Open Bestie
+name: FELVERN
 on:
   push:
   pull_request:
